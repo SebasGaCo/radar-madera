@@ -1505,3 +1505,21 @@ button {
   top: auto;
   bottom: 4px;
 }
+
+/* ---------- Enlaces a la metodología ---------- */
+
+.enlaces-pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.enlace.tenue-enlace {
+  color: var(--tinta-2);
+  font-weight: 500;
+}
+
+.ayuda-globo .enlace {
+  white-space: nowrap;
+}

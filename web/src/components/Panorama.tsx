@@ -292,9 +292,14 @@ export default function Panorama({ aserraderos, resumen }: Props) {
               </li>
             ))}
           </ul>
-          <a className="enlace" href="/explorador/">
-            Ver los {delMaule.length} aserraderos →
-          </a>
+          <div className="enlaces-pie">
+            <a className="enlace" href="/explorador/">
+              Ver los {delMaule.length} aserraderos →
+            </a>
+            <a className="enlace tenue-enlace" href="/metodologia/">
+              Cómo se calcula
+            </a>
+          </div>
         </section>
       </aside>
 

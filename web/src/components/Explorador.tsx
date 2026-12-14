@@ -189,6 +189,9 @@ export default function Explorador({ aserraderos }: Props) {
               <a href="/explorador/" className="seccion activa" aria-current="page">
                 Explorador
               </a>
+              <a href="/metodologia/" className="seccion">
+                Metodología
+              </a>
             </div>
           </div>
           <span className="region">Maule</span>
@@ -203,7 +206,10 @@ export default function Explorador({ aserraderos }: Props) {
                 Cobertura: qué parte de la demanda anual del aserradero cubriría con madera de pequeños y medianos
                 propietarios dentro del tiempo elegido. Desde 2032: la misma cobertura para 2032–2036, cuando la oferta
                 baja. Competidores: otros aserraderos que alcanzan parte de esa misma madera. La demanda se estima como el
-                doble de la capacidad declarada a INFOR.
+                doble de la capacidad declarada a INFOR.{" "}
+                <a className="enlace" href="/metodologia/#demanda">
+                  Cómo se calcula →
+                </a>
               </Ayuda>
             </p>
           </div>

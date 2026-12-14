@@ -334,7 +334,10 @@ export default function Ficha({ aserradero: inicial, vecinos }: Props) {
                 Qué parte de la madera que necesita este aserradero al año podría comprar a pequeños y medianos
                 propietarios dentro de {minutos} minutos en camión, promedio 2027–2031. La demanda se estima como el
                 doble de su capacidad declarada a INFOR. Bajo 50 % es déficit, entre 50 y 100 % está ajustado y sobre
-                100 % está holgado.
+                100 % está holgado.{" "}
+                <a className="enlace" href="/metodologia/#demanda">
+                  Cómo se calcula →
+                </a>
               </Ayuda>
             </p>
             <div className="cifra-linea">
@@ -418,7 +421,10 @@ export default function Ficha({ aserradero: inicial, vecinos }: Props) {
 
           <p className="nota tenue pequeno">
             Estimación del modelo con el inventario de pequeños y medianos propietarios (INFOR 2022) y caminos de
-            OpenStreetMap. Supone que la madera se reparte entre los aserraderos que la alcanzan según su demanda.
+            OpenStreetMap. Supone que la madera se reparte entre los aserraderos que la alcanzan según su demanda.{" "}
+            <a className="enlace" href="/metodologia/">
+              Ver la metodología →
+            </a>
           </p>
         </div>
       </aside>
