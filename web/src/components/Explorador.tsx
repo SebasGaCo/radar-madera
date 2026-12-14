@@ -189,9 +189,6 @@ export default function Explorador({ aserraderos }: Props) {
               <a href="/explorador/" className="seccion activa" aria-current="page">
                 Explorador
               </a>
-              <a href="/metodologia/" className="seccion">
-                Metodología
-              </a>
             </div>
           </div>
           <span className="region">Maule</span>

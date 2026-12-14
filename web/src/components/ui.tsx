@@ -61,7 +61,7 @@ export function BarrasAnuales({
   resaltado?: number | null;
   alElegir?: (indice: number) => void;
 }) {
-  const tope = maximo ?? Math.max(...valores, referencia ?? 0) * 1.05;
+  const tope = (maximo ?? Math.max(...valores, referencia ?? 0) * 1.05) || 1;
   const yRef = referencia != null ? alto - (referencia / tope) * alto : null;
   return (
     <div className="barras">

@@ -17,6 +17,10 @@ const escribir = (nombre, datos) => {
 const redondear = (v, d = 4) => Math.round(v * 10 ** d) / 10 ** d;
 const lista = (v) => (typeof v === "string" ? JSON.parse(v) : v);
 
+// Algunas ciudades vienen sin tilde en el registro de INFOR.
+const NOMBRE_CIUDAD = { Hualañe: "Hualañé", Licanten: "Licantén", Putu: "Putú" };
+const ciudad = (c) => NOMBRE_CIUDAD[c] ?? c;
+
 rmSync(salida, { recursive: true, force: true });
 
 // Celdas de 1 km: solo las que tienen pino aserrable en algún año.
@@ -41,7 +45,7 @@ const aserraderos = leer("aserraderos.geojson").features.map((f) => {
   const fila = {
     id: p.id,
     nombre: p.r_social,
-    ciudad: p.ciudad,
+    ciudad: ciudad(p.ciudad),
     region: p.region,
     rango: p.rango_pro,
     especies: p.especies,

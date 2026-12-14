@@ -375,6 +375,7 @@ button {
 /* ---------- Piezas compartidas ---------- */
 
 .marca {
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -1506,18 +1507,85 @@ button {
   bottom: 4px;
 }
 
-/* ---------- Enlaces a la metodología ---------- */
+/* ---------- Enlace a la metodología en el encabezado ---------- */
 
-.enlaces-pie {
+.encabezado-derecha {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
+  align-items: center;
+  gap: 6px;
 }
 
-.enlace.tenue-enlace {
+.boton-guia {
+  display: inline-flex;
+  align-items: center;
+  border: var(--borde-control);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.boton-guia:hover {
+  background: var(--suave);
+}
+
+/* ---------- Cuadrados elegidos en el panorama ---------- */
+
+.seleccion-celdas {
+  position: absolute;
+  top: 80px;
+  right: 16px;
+  width: 300px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 3;
+}
+
+.seleccion-celdas p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.seleccion-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.limpiar {
+  font-size: 12.5px;
+  font-weight: 600;
   color: var(--tinta-2);
-  font-weight: 500;
+  padding: 4px 8px;
+  margin: -4px -8px -4px 0;
+  border-radius: 6px;
+}
+
+.limpiar:hover {
+  background: var(--suave);
+  color: var(--tinta);
+}
+
+@media (max-width: 760px) {
+  .seleccion-celdas {
+    top: 76px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    padding: 12px 14px;
+    gap: 6px;
+  }
+
+  .seleccion-celdas .barras {
+    display: none;
+  }
 }
 
 .ayuda-globo .enlace {

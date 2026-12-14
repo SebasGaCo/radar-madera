@@ -53,6 +53,8 @@ export default function Panorama({ aserraderos, resumen }: Props) {
   const [verCapas, setVerCapas] = useState(false);
   const [limitesOferta, setLimitesOferta] = useState<number[] | null>(null);
   const mapaRef = useRef<MapaMaplibre | null>(null);
+  // Cuadrados elegidos en el mapa: id → m³ aserrables de cada año 2027–2036.
+  const [elegidas, setElegidas] = useState<Map<number, number[]>>(() => new Map());
 
   const delMaule = useMemo(() => deRegion(aserraderos), [aserraderos]);
   const porId = useMemo(() => new Map(aserraderos.map((a) => [a.id, a])), [aserraderos]);
@@ -137,6 +139,39 @@ export default function Panorama({ aserraderos, resumen }: Props) {
         },
       });
 
+      // Contorno de los cuadrados elegidos.
+      mapa.addLayer(
+        {
+          id: "celdas-elegidas",
+          type: "line",
+          source: "celdas",
+          filter: ["in", ["id"], ["literal", []]],
+          paint: { "line-color": "#E8551F", "line-width": ["interpolate", ["linear"], ["zoom"], 8, 1.5, 12, 3] },
+        },
+        CAPA_ROTULOS,
+      );
+
+      mapa.on("mouseenter", "celdas", () => {
+        mapa.getCanvas().style.cursor = "pointer";
+      });
+      mapa.on("mouseleave", "celdas", () => {
+        mapa.getCanvas().style.cursor = "";
+      });
+      // Tocar un cuadrado lo agrega a la selección; tocarlo de nuevo lo quita.
+      mapa.on("click", "celdas", (e) => {
+        if (mapa.queryRenderedFeatures(e.point, { layers: ["aserraderos"] }).length) return;
+        const f = e.features?.[0];
+        if (f?.id == null) return;
+        const id = Number(f.id);
+        const valores = ANOS.map((_, i) => Number(f.properties[`a${i}`]) || 0);
+        setElegidas((previas) => {
+          const nuevas = new Map(previas);
+          if (nuevas.has(id)) nuevas.delete(id);
+          else nuevas.set(id, valores);
+          return nuevas;
+        });
+      });
+
       mapa.on("mousemove", "aserraderos", (e) => {
         const f = e.features?.[0];
         if (!f) return;
@@ -164,6 +199,20 @@ export default function Panorama({ aserraderos, resumen }: Props) {
 
   useEffect(() => {
     const mapa = mapaRef.current;
+    if (!mapa?.getLayer("celdas-elegidas")) return;
+    mapa.setFilter("celdas-elegidas", ["in", ["id"], ["literal", [...elegidas.keys()]]]);
+  }, [elegidas]);
+
+  // Escape limpia la selección de cuadrados.
+  useEffect(() => {
+    if (!elegidas.size) return;
+    const alTeclear = (e: KeyboardEvent) => e.key === "Escape" && setElegidas(new Map());
+    window.addEventListener("keydown", alTeclear);
+    return () => window.removeEventListener("keydown", alTeclear);
+  }, [elegidas.size]);
+
+  useEffect(() => {
+    const mapa = mapaRef.current;
     if (!mapa?.getLayer("aserraderos")) return;
     mapa.setFilter("aserraderos-seleccion", ["==", ["get", "id"], hover?.id ?? -1]);
   }, [hover]);
@@ -172,6 +221,7 @@ export default function Panorama({ aserraderos, resumen }: Props) {
     const mapa = mapaRef.current;
     if (!mapa?.getLayer("celdas")) return;
     mapa.setLayoutProperty("celdas", "visibility", capas.oferta ? "visible" : "none");
+    mapa.setLayoutProperty("celdas-elegidas", "visibility", capas.oferta ? "visible" : "none");
     mapa.setLayoutProperty("aserraderos", "visibility", capas.aserraderos ? "visible" : "none");
     mapa.setFilter("aserraderos", capas.otras ? null : ["==", ["get", "maule"], 1]);
   }, [capas, limitesOferta]);
@@ -193,6 +243,8 @@ export default function Panorama({ aserraderos, resumen }: Props) {
 
   const seleccionado = hover ? porId.get(hover.id) : undefined;
   const valorAnio = anio == null ? promedioInicial : serie[anio];
+  const sumaElegidas = ANOS.map((_, i) => [...elegidas.values()].reduce((t, v) => t + v[i], 0));
+  const valorElegidas = anio == null ? promedio(sumaElegidas.slice(0, 5)) : sumaElegidas[anio];
 
   return (
     <div className={`pantalla-mapa panorama ${hoja.clase}`}>
@@ -202,7 +254,12 @@ export default function Panorama({ aserraderos, resumen }: Props) {
         <button {...hoja.asa} />
         <div className="panel-encabezado">
           <Marca />
-          <span className="region">Maule</span>
+          <div className="encabezado-derecha">
+            <a className="boton-guia" href="/metodologia/">
+              Cómo funciona
+            </a>
+            <span className="region">Maule</span>
+          </div>
         </div>
 
         <div className="buscador">
@@ -292,14 +349,9 @@ export default function Panorama({ aserraderos, resumen }: Props) {
               </li>
             ))}
           </ul>
-          <div className="enlaces-pie">
-            <a className="enlace" href="/explorador/">
-              Ver los {delMaule.length} aserraderos →
-            </a>
-            <a className="enlace tenue-enlace" href="/metodologia/">
-              Cómo se calcula
-            </a>
-          </div>
+          <a className="enlace" href="/explorador/">
+            Ver los {delMaule.length} aserraderos →
+          </a>
         </section>
       </aside>
 
@@ -366,9 +418,10 @@ export default function Panorama({ aserraderos, resumen }: Props) {
         <strong className="con-ayuda">
           Madera aserrable {anio == null ? "2027–2031" : ANOS[anio]}
           <Ayuda titulo="Qué muestra el mapa" arriba>
-            Cada cuadrado es 1 km². Mientras más oscuro, más m³ de madera de terceros maduran ahí. Los puntos negros
-            son aserraderos del Maule y los blancos, de regiones vecinas que compiten por la misma madera. Toca un
-            aserradero para abrir su ficha.
+            Cada cuadrado es 1 km². Mientras más oscuro, más m³ de madera de terceros maduran ahí. Toca uno o varios
+            cuadrados, aunque estén lejos entre sí, para ver cuánta madera suman. Los puntos negros son aserraderos del
+            Maule y los blancos, de regiones vecinas que compiten por la misma madera. Toca un aserradero para abrir su
+            ficha.
           </Ayuda>
         </strong>
         <div className="rampa" />
@@ -385,6 +438,44 @@ export default function Panorama({ aserraderos, resumen }: Props) {
           </span>
         </div>
       </div>
+
+      {elegidas.size > 0 && (
+        <section className="seleccion-celdas flotante" aria-live="polite">
+          <div className="seleccion-titulo">
+            <strong className="con-ayuda">
+              {elegidas.size === 1 ? "1 cuadrado elegido" : `${elegidas.size} cuadrados elegidos`}
+              <Ayuda titulo="Madera en los cuadrados">
+                Madera de pino aserrable de pequeños y medianos propietarios que el modelo estima que madura en los
+                cuadrados que elegiste. Es una estimación hecha con el catastro de INFOR, no una cifra oficial por
+                predio. Toca otros cuadrados para sumarlos o el mismo para quitarlo.{" "}
+                <a className="enlace" href="/metodologia/#volumen">
+                  Cómo se calcula →
+                </a>
+              </Ayuda>
+            </strong>
+            <button type="button" className="limpiar" onClick={() => setElegidas(new Map())}>
+              Limpiar
+            </button>
+          </div>
+          <div className="cifra-linea">
+            <span className="cifra-l">{volumen(valorElegidas)}</span>
+            <span className="unidad">{anio == null ? "m³ al año, 2027–2031" : `m³ en ${ANOS[anio]}`}</span>
+          </div>
+          <BarrasAnuales
+            valores={sumaElegidas}
+            resaltado={anio}
+            alElegir={(i) => setAnio(anio === i ? null : i)}
+            alto={56}
+            colorSuave="var(--oferta-1)"
+          />
+          <p className="tenue pequeno">
+            {sumaElegidas.slice(5).some((v) => v > 0)
+              ? `Promedio 2032–2036: ${volumen(promedio(sumaElegidas.slice(5)))} m³ al año.`
+              : "Sin madera madura entre 2032 y 2036."}{" "}
+            Toca más cuadrados para sumarlos.
+          </p>
+        </section>
+      )}
 
       {seleccionado && hover && (
         <div className="tooltip-mapa flotante" style={{ left: hover.x, top: hover.y }}>
