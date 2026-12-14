@@ -1374,13 +1374,18 @@ button {
 }
 
 @media (max-width: 760px) {
+  /* Pellizcar sobre el panel no agranda toda la página: el zoom es solo del mapa. */
+  .pantalla-mapa {
+    touch-action: pan-x pan-y;
+  }
+
   .asa {
     display: flex;
     justify-content: center;
     align-items: center;
     flex: none;
-    height: 26px;
-    margin: -10px -20px -8px;
+    height: 36px;
+    margin: -14px -20px -12px;
     touch-action: none;
   }
 
@@ -1399,6 +1404,12 @@ button {
   .plegada .panel-lateral {
     max-height: 150px !important;
     overflow: hidden;
+    cursor: pointer;
+  }
+
+  /* Plegada, la hoja se toca entera para abrirla: sus botones y enlaces no responden. */
+  .plegada .panel-lateral > :not(.asa) {
+    pointer-events: none;
   }
 
   .plegada .maplibregl-ctrl-bottom-left {

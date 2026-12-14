@@ -49,6 +49,7 @@ export default function Ficha({ aserradero: inicial, vecinos }: Props) {
   const [listo, setListo] = useState(false);
   const [vecino, setVecino] = useState<{ v: Vecino; x: number; y: number } | null>(null);
   const hoja = useHoja();
+  const { olvidarPosicion } = hoja;
 
   const mapaRef = useRef<MapaMaplibre | null>(null);
   const panelRef = useRef<HTMLElement>(null);
@@ -179,12 +180,13 @@ export default function Ficha({ aserradero: inicial, vecinos }: Props) {
         document.title = `${nuevo.nombre} · Radar de madera`;
         if (historial) history.pushState({ id }, "", rutaDe(id));
         panelRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+        olvidarPosicion();
       } catch {
         // Si algo falla (sin conexión, por ejemplo), se abre la página de forma normal.
         if (n === pedido.current) window.location.href = rutaDe(id);
       }
     },
-    [alcanceDe, listaCompleta, pintar],
+    [alcanceDe, listaCompleta, pintar, olvidarPosicion],
   );
   const irARef = useRef(irA);
   irARef.current = irA;
@@ -303,6 +305,7 @@ export default function Ficha({ aserradero: inicial, vecinos }: Props) {
         ref={panelRef}
         className={`panel flotante panel-lateral panel-ficha ${destino ? "cambiando" : ""}`}
         aria-busy={destino != null}
+        {...hoja.panel}
       >
         <button {...hoja.asa} />
         <div className="carga" aria-hidden="true" />

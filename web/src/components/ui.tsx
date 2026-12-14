@@ -1,4 +1,4 @@
-import { type ReactNode, type TouchEvent as ToqueReact, useCallback, useEffect, useRef, useState } from "react";
+import { type MouseEvent as ClicReact, type ReactNode, type TouchEvent as ToqueReact, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ANOS, type Minutos, UMBRALES } from "../lib/datos";
 
@@ -189,6 +189,7 @@ export function useHoja() {
   const inicio = useRef<number | null>(null);
   const mapa = useRef<MapaConPaneo | null>(null);
   const altoAbierta = useRef(0);
+  const desplazamiento = useRef(0);
   const estado = useRef(false);
   const ALTO_PLEGADA = 150;
 
@@ -197,7 +198,16 @@ export function useHoja() {
     if (estado.current === plegar) return;
     estado.current = plegar;
     const panel = document.querySelector<HTMLElement>(".panel-lateral");
-    if (plegar && panel) altoAbierta.current = panel.getBoundingClientRect().height;
+    if (plegar && panel) {
+      altoAbierta.current = panel.getBoundingClientRect().height;
+      // Plegada, la hoja muestra siempre su inicio (manilla y título), aunque se haya leído hasta abajo.
+      // Al abrirla de nuevo vuelve a donde estaba.
+      desplazamiento.current = panel.scrollTop;
+      panel.scrollTop = 0;
+    } else if (panel) {
+      const y = desplazamiento.current;
+      requestAnimationFrame(() => panel.scrollTo({ top: y, behavior: "smooth" }));
+    }
     const delta = (altoAbierta.current - ALTO_PLEGADA) / 2;
     if (!desdeMapa && delta > 0) mapa.current?.panBy([0, plegar ? -delta : delta], { duration: 250 });
     setPlegada(plegar);
@@ -221,16 +231,45 @@ export function useHoja() {
       cambiar(dy > 0);
     },
   };
-  // Al arrastrar el mapa en el teléfono, la hoja se pliega sola (sin mover el mapa).
+  // Plegada, toda la parte visible de la hoja sirve para abrirla: un toque o deslizar hacia arriba.
+  // Así no hace falta acertarle a la manilla, que es chica para un dedo.
+  const panel = {
+    onClickCapture: (e: ClicReact) => {
+      if (!estado.current || (e.target as HTMLElement).closest(".asa")) return;
+      e.preventDefault();
+      e.stopPropagation();
+      cambiar(false);
+    },
+    onTouchStart: (e: ToqueReact) => {
+      if (estado.current && !(e.target as HTMLElement).closest(".asa")) inicio.current = e.touches[0].clientY;
+    },
+    onTouchEnd: (e: ToqueReact) => {
+      if (!estado.current || inicio.current == null || (e.target as HTMLElement).closest(".asa")) return;
+      const dy = e.changedTouches[0].clientY - inicio.current;
+      inicio.current = null;
+      if (dy < -24) {
+        e.preventDefault();
+        cambiar(false);
+      }
+    },
+  };
+  // Al arrastrar o hacer zoom con los dedos en el mapa, la hoja se pliega sola (sin mover el mapa).
+  // Los movimientos del propio sitio (encuadres) no traen evento original y no la pliegan.
   const plegarAlMoverMapa = useCallback((m: MapaConPaneo) => {
     mapa.current = m;
-    m.on("dragstart", () => ES_MOVIL() && cambiar(true, true));
+    const plegar = (e: { originalEvent?: unknown }) => ES_MOVIL() && e.originalEvent != null && cambiar(true, true);
+    m.on("dragstart", plegar);
+    m.on("zoomstart", plegar);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  return { plegada, asa, plegarAlMoverMapa, clase: plegada ? "plegada" : "" };
+  // Al cambiar de contenido (otro aserradero), la hoja se abrirá desde el inicio.
+  const olvidarPosicion = useCallback(() => {
+    desplazamiento.current = 0;
+  }, []);
+  return { plegada, asa, panel, plegarAlMoverMapa, olvidarPosicion, clase: plegada ? "plegada" : "" };
 }
 
 interface MapaConPaneo {
-  on: (evento: string, fn: () => void) => unknown;
+  on: (evento: string, fn: (e: { originalEvent?: unknown }) => void) => unknown;
   panBy: (desplazamiento: [number, number], opciones?: { duration: number }) => unknown;
 }

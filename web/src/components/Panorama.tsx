@@ -198,7 +198,7 @@ export default function Panorama({ aserraderos, resumen }: Props) {
     <div className={`pantalla-mapa panorama ${hoja.clase}`}>
       <Mapa limites={VISTA_MAULE.bounds} relleno={{ left: 420, right: 80, bottom: 90 }} alCargar={alCargar} />
 
-      <aside className="panel flotante panel-lateral">
+      <aside className="panel flotante panel-lateral" {...hoja.panel}>
         <button {...hoja.asa} />
         <div className="panel-encabezado">
           <Marca />
