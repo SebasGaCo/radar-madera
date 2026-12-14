@@ -13,7 +13,7 @@ export const VISTA_MAULE = {
   ] as [[number, number], [number, number]],
 };
 
-export const RAMPA_OFERTA = ["#CFE2DE", "#97C4BD", "#559E99", "#21707A", "#0C4254"];
+export const RAMPA_OFERTA = ["#E6D3B8", "#C9A57A", "#A0703F", "#6F4521", "#3E2410"];
 
 /** Suaviza el estilo base para que los datos manden. */
 export function ajustarEstiloBase(mapa: MapaMaplibre) {

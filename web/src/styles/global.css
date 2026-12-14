@@ -12,11 +12,12 @@
   --lienzo: #f2f1ed;
   --blanco: #ffffff;
 
-  --oferta-1: #cfe2de;
-  --oferta-2: #97c4bd;
-  --oferta-3: #559e99;
-  --oferta-4: #21707a;
-  --oferta-5: #0c4254;
+  --oferta-1: #e6d3b8;
+  --oferta-2: #c9a57a;
+  --oferta-3: #a0703f;
+  --oferta-4: #6f4521;
+  --oferta-5: #3e2410;
+  --enlace: #0c4254;
 
   --deficit: #d2462e;
   --deficit-suave: #e3a08f;
@@ -144,7 +145,7 @@ button {
 .enlace {
   font-size: 13px;
   font-weight: 600;
-  color: var(--oferta-5);
+  color: var(--enlace);
 }
 
 .enlace:hover {
@@ -796,7 +797,7 @@ button {
   width: 200px;
   height: 8px;
   border-radius: 4px;
-  background: linear-gradient(90deg, #cfe2de, #97c4bd, #559e99, #21707a, #0c4254);
+  background: linear-gradient(90deg, var(--oferta-1), var(--oferta-2), var(--oferta-3), var(--oferta-4), var(--oferta-5));
 }
 
 .ejes {
