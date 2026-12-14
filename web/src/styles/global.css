@@ -378,18 +378,8 @@ button {
 .logo {
   width: 28px;
   height: 28px;
-  border-radius: 8px;
-  background: var(--tinta);
-  display: grid;
-  place-items: center;
   flex: none;
-}
-
-.logo span {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--seleccion);
+  display: block;
 }
 
 .region {

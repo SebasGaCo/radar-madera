@@ -4,9 +4,7 @@ import { ANOS, type Minutos, UMBRALES } from "../lib/datos";
 export function Marca({ compacta = false }: { compacta?: boolean }) {
   return (
     <a href="/" className="marca">
-      <span className="logo" aria-hidden="true">
-        <span />
-      </span>
+      <img className="logo" src="/marca/logo-simple.svg" alt="" width="28" height="28" />
       {!compacta && <span>Radar de madera</span>}
     </a>
   );
