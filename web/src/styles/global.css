@@ -910,7 +910,7 @@ button {
 
 .radio {
   display: grid;
-  grid-template-columns: 64px 1fr 44px;
+  grid-template-columns: 64px 1fr minmax(44px, auto);
   align-items: center;
   gap: 12px;
   padding: 6px 8px;
@@ -1404,4 +1404,92 @@ button {
     bottom: 150px !important;
   }
 
+}
+
+/* ---------- Cambio de aserradero en la ficha ---------- */
+
+.contenido-ficha {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  transition: opacity 0.2s ease;
+}
+
+.contenido-ficha > .divisor {
+  margin: 0;
+}
+
+/* Mientras llegan los datos del nuevo aserradero, los del anterior se atenúan y no se pueden tocar. */
+.cambiando .contenido-ficha {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.abriendo {
+  margin: -8px 0 -10px;
+  color: var(--tinta-2);
+  font-weight: 500;
+}
+
+.carga {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 16px 16px 0 0;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+}
+
+.carga::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 35%;
+  background: var(--seleccion);
+  animation: carga 0.9s ease-in-out infinite;
+}
+
+.cambiando .carga {
+  opacity: 1;
+}
+
+@keyframes carga {
+  from {
+    left: -35%;
+  }
+  to {
+    left: 100%;
+  }
+}
+
+.barras-ref {
+  transition: top 0.3s ease;
+}
+
+.pista > span {
+  transition: width 0.3s ease, background 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carga::after {
+    animation: none;
+    left: 0;
+    width: 100%;
+  }
+}
+
+.radio strong {
+  white-space: nowrap;
+  text-align: right;
+}
+
+/* Si la línea de demanda queda baja, su etiqueta va encima para no tapar las barras. */
+.barras-ref.etiqueta-arriba span {
+  top: auto;
+  bottom: 4px;
 }

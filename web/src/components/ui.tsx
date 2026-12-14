@@ -84,7 +84,7 @@ export function BarrasAnuales({
           );
         })}
         {yRef != null && (
-          <div className="barras-ref" style={{ top: yRef }}>
+          <div className={`barras-ref ${yRef > alto * 0.55 ? "etiqueta-arriba" : ""}`} style={{ top: yRef }}>
             {etiquetaReferencia && <span>{etiquetaReferencia}</span>}
           </div>
         )}
