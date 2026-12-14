@@ -1,5 +1,6 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { Map as MapaMaplibre, PaddingOptions } from "maplibre-gl";
+import urlWorker from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { useEffect, useRef, useState } from "react";
 import { ajustarEstiloBase, ESTILO_BASE } from "../lib/mapa";
 
@@ -21,7 +22,9 @@ export default function Mapa({ limites, relleno, alCargar, className }: Props) {
   useEffect(() => {
     let cancelado = false;
     let instancia: MapaMaplibre | undefined;
-    import("maplibre-gl").then(({ Map, AttributionControl }) => {
+    import("maplibre-gl").then(({ Map, AttributionControl, setWorkerUrl }) => {
+      // El worker se empaqueta aparte y se indica su dirección: MapLibre no lo encuentra solo tras compilar.
+      setWorkerUrl(urlWorker);
       if (cancelado || !contenedor.current) return;
       // En pantallas angostas el panel es una hoja inferior: el mapa se encuadra arriba de ella.
       const movil = window.innerWidth <= 760;

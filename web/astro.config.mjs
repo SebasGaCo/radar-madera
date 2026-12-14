@@ -9,5 +9,6 @@ export default defineConfig({
     // MapLibre 6 carga su worker por URL relativa: no debe pasar por el pre-empaquetado.
     optimizeDeps: { exclude: ["maplibre-gl"] },
     build: { chunkSizeWarningLimit: 1200 },
+    worker: { format: "es" },
   },
 });

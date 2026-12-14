@@ -321,7 +321,9 @@ button {
 
 /* ---------- Mapa ---------- */
 
-.mapa {
+/* Doble clase: la hoja de MapLibre (.maplibregl-map { position: relative }) puede cargar después. */
+.mapa,
+.mapa.maplibregl-map {
   position: absolute;
   inset: 0;
 }
