@@ -2,7 +2,7 @@
 
 Uso:
     uv run radar-descargar      # una vez, baja el paquete base
-    uv run radar-pipeline       # calcula todo y escribe web/data/
+    uv run radar-pipeline       # calcula todo y escribe web/modelo/
 """
 
 from __future__ import annotations

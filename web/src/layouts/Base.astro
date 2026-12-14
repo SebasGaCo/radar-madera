@@ -1,0 +1,30 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  titulo: string;
+  descripcion?: string;
+  clase?: string;
+}
+
+const {
+  titulo,
+  descripcion = "Cuánta madera de terceros madura cada año alrededor de cada aserradero del Maule, a cuántas horas de camión y con cuánta competencia.",
+  clase = "",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content={descripcion} />
+    <meta name="theme-color" content="#F2F1ED" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{titulo}</title>
+  </head>
+  <body class={clase}>
+    <slot />
+  </body>
+</html>

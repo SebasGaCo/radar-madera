@@ -1,0 +1,10 @@
+// Publicación en Cloudflare Workers como sitio estático (sin código de servidor:
+// las visitas no consumen el límite de 100.000 invocaciones diarias del plan gratuito).
+{
+  "name": "radar-madera",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

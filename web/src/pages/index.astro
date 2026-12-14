@@ -1,0 +1,9 @@
+---
+import Panorama from "../components/Panorama";
+import Base from "../layouts/Base.astro";
+import { aserraderos, resumen } from "../lib/servidor";
+---
+
+<Base titulo="Radar de madera · Maule">
+  <Panorama client:load aserraderos={aserraderos} resumen={resumen} />
+</Base>

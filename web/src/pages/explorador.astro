@@ -1,0 +1,10 @@
+---
+import Explorador from "../components/Explorador";
+import Base from "../layouts/Base.astro";
+import { deRegion } from "../lib/datos";
+import { aserraderos } from "../lib/servidor";
+---
+
+<Base titulo="Explorador de aserraderos · Radar de madera">
+  <Explorador client:load aserraderos={deRegion(aserraderos)} />
+</Base>

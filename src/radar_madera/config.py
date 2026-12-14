@@ -10,7 +10,7 @@ CRUDOS = DATOS / "raw"
 INTERMEDIOS = DATOS / "interim"
 PROCESADOS = DATOS / "processed"
 REFERENCIA = DATOS / "reference"
-WEB_DATOS = RAIZ / "web" / "data"
+WEB_DATOS = RAIZ / "web" / "modelo"
 
 # Las capas de INFOR y CONAF del Maule vienen en UTM 19S (WGS84).
 CRS_TRABAJO = "EPSG:32719"

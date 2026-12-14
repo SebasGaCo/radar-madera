@@ -12,7 +12,7 @@ Está pensado para pymes aserraderas, que compran trozas a pequeños y medianos 
 
 ## Cómo correrlo
 
-Requiere [uv](https://docs.astral.sh/uv/) y Python 3.12. En Windows usa el `tar.exe` del sistema para abrir los `.rar`.
+Requiere [uv](https://docs.astral.sh/uv/) con Python 3.12 para el modelo y Node.js 22 o superior para el sitio. En Windows usa el `tar.exe` del sistema para abrir los `.rar`.
 
 1. Baja el paquete base, unos 530 MB, a `data/raw/`:
 
@@ -20,17 +20,22 @@ Requiere [uv](https://docs.astral.sh/uv/) y Python 3.12. En Windows usa el `tar.
    uv run radar-descargar
    ```
 
-2. Calcula todo y escribe `web/data/`. La primera vez lee los caminos de OpenStreetMap y tarda varios minutos:
+2. Calcula todo y escribe `web/modelo/`. La primera vez lee los caminos de OpenStreetMap y tarda varios minutos:
 
    ```powershell
    uv run radar-pipeline
    ```
 
-3. Abre el visor en <http://localhost:8000>:
+3. Pasa esa salida a los archivos compactos del sitio (`web/public/datos/`, que sí se versionan) y abre el sitio en <http://localhost:4321>:
 
    ```powershell
-   uv run python -m http.server -d web 8000
+   cd web
+   npm install
+   npm run datos
+   npm run dev
    ```
+
+4. Para publicar, `npm run build` deja el sitio estático en `web/dist/`, y `npx wrangler deploy` lo sube a Cloudflare según `web/wrangler.jsonc`.
 
 Otros comandos:
 
@@ -51,7 +56,8 @@ Otros comandos:
 | `src/radar_madera/pipeline.py` | Orquesta todo y escribe los datos del visor |
 | `data/reference/` | Tablas pequeñas extraídas de INFOR (versionadas) |
 | `data/raw/`, `data/interim/`, `data/processed/` | Datos descargados y generados (no versionados) |
-| `web/` | Visor estático con MapLibre |
+| `web/` | Sitio en Astro con islas de React y MapLibre: Panorama, Ficha de cada aserradero y Explorador |
+| `web/scripts/preparar-datos.mjs` | Pasa la salida del modelo (`web/modelo/`, no versionada) a `web/public/datos/` |
 | `docs/metodologia.md` | Método, supuestos, validación y limitaciones |
 
 ## Estado

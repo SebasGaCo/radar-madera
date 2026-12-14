@@ -74,7 +74,7 @@ La capa PYMP es de 2022 y no siempre se actualiza cuando un rodal se cosecha. Se
 | Estructura de edades del pino | Máximo en edades 2 a 5 (plantaciones 2015-2018) | INFOR 261: máximo regional en edades 2 a 4 |
 | Oferta total de terceros, régimen | 2,4 a 3,0 M m³/año | Macrozona Maule + Ñuble ≈ 27% de unos 24,5 M m³ de pino nacional ≈ 6,6 M m³. Las PYMP son cerca de la mitad de la superficie del Maule |
 
-Los números de la oferta se actualizan con cada corrida en `web/data/resumen.json`.
+Los números de la oferta se actualizan con cada corrida en `web/public/datos/resumen.json`.
 
 ### Primeros resultados (corrida del 14-12-2026)
 

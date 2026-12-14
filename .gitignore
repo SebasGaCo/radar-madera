@@ -10,10 +10,15 @@ data/raw/
 data/interim/
 data/processed/
 
-# Datos del visor: se generan con el pipeline
-web/data/
+# Salida cruda del pipeline (el sitio usa la versión compacta en web/public/datos)
+web/modelo/
 
 # Sistema
 .DS_Store
 Thumbs.db
 
+
+# Sitio
+web/node_modules/
+web/dist/
+web/.astro/

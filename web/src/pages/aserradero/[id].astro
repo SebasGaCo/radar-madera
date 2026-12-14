@@ -1,0 +1,18 @@
+---
+import Ficha from "../../components/Ficha";
+import Base from "../../layouts/Base.astro";
+import { cobertura, pct } from "../../lib/datos";
+import { aserraderos } from "../../lib/servidor";
+
+export function getStaticPaths() {
+  return aserraderos.map((a) => ({ params: { id: String(a.id) }, props: { aserradero: a } }));
+}
+
+const { aserradero } = Astro.props;
+const vecinos = aserraderos.map(({ id, lon, lat }) => ({ id, lon, lat }));
+const descripcion = `${aserradero.nombre} (${aserradero.ciudad}): la madera de terceros a 90 minutos cubre ${pct(cobertura(aserradero, 90))} de su demanda estimada.`;
+---
+
+<Base titulo={`${aserradero.nombre} · Radar de madera`} descripcion={descripcion}>
+  <Ficha client:load aserradero={aserradero} vecinos={vecinos} />
+</Base>
