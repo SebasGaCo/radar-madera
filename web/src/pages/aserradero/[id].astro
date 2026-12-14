@@ -9,7 +9,7 @@ export function getStaticPaths() {
 }
 
 const { aserradero } = Astro.props;
-const vecinos = aserraderos.map(({ id, lon, lat }) => ({ id, lon, lat }));
+const vecinos = aserraderos.map(({ id, lon, lat, nombre, ciudad, rango }) => ({ id, lon, lat, nombre, ciudad, rango }));
 const descripcion = `${aserradero.nombre} (${aserradero.ciudad}): la madera de terceros a 90 minutos cubre ${pct(cobertura(aserradero, 90))} de su demanda estimada.`;
 ---
 

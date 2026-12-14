@@ -63,7 +63,7 @@ La capa PYMP es de 2022 y no siempre se actualiza cuando un rodal se cosecha. Se
 - Velocidades de camión cargado por tipo de camino, todas supuestas: 80 km/h en autopista, 60 en ruta primaria, 40 en terciaria, 15 en camino forestal (`track`).
 - Para llegar desde la plantación al camino más cercano se supone una línea recta a 10 km/h.
 - La oferta se agrega en celdas de 1 km². Para cada aserradero se calcula el tiempo hasta cada celda con Dijkstra.
-- **Accesible:** toda la oferta aserrable dentro del umbral de 60, 90 o 120 minutos.
+- **Accesible:** toda la oferta aserrable dentro del umbral de 60, 90, 120 o 150 minutos. El modelo supone que todos los aserraderos compran dentro del mismo umbral: al ampliarlo aparece más madera, pero también más competencia, y a 150 minutos casi todo el Maule compite por la misma oferta. La red vial está recortada al recuadro del Maule, así que a 150 minutos se subestima la madera de regiones vecinas para los aserraderos cercanos al borde.
 - **Le corresponde:** cada celda se reparte entre los aserraderos que la alcanzan, en proporción a su demanda. Es una medida de presión competitiva, no una predicción de compras.
 
 ## 7. Validación

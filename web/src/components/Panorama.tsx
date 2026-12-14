@@ -27,7 +27,7 @@ import {
   VISTA_MAULE,
 } from "../lib/mapa";
 import Mapa from "./Mapa";
-import { BarrasAnuales, Marca, Pista, SelectorTiempo } from "./ui";
+import { Ayuda, BarrasAnuales, Marca, Pista, SelectorTiempo, useHoja } from "./ui";
 
 interface Props {
   aserraderos: Aserradero[];
@@ -47,6 +47,7 @@ export default function Panorama({ aserraderos, resumen }: Props) {
   const [pestana, setPestana] = useState<Pestana>("presionados");
   const [busqueda, setBusqueda] = useState("");
   const [hover, setHover] = useState<Hover | null>(null);
+  const hoja = useHoja();
   const [reproduciendo, setReproduciendo] = useState(false);
   const [capas, setCapas] = useState({ oferta: true, aserraderos: true, otras: true });
   const [verCapas, setVerCapas] = useState(false);
@@ -79,6 +80,7 @@ export default function Panorama({ aserraderos, resumen }: Props) {
   const alCargar = useCallback(
     async (mapa: MapaMaplibre) => {
       mapaRef.current = mapa;
+      hoja.plegarAlMoverMapa(mapa);
       const celdas = await cargarJSON<Celda[]>("/datos/celdas.json");
       const datos = celdasGeoJSON(celdas, (c) => {
         const valores = c.slice(3) as number[];
@@ -150,7 +152,7 @@ export default function Panorama({ aserraderos, resumen }: Props) {
         if (f) window.location.href = `/aserradero/${f.properties.id}/`;
       });
     },
-    [aserraderos],
+    [aserraderos, hoja.plegarAlMoverMapa],
   );
 
   // Año elegido en la línea de tiempo → color de las celdas.
@@ -193,10 +195,11 @@ export default function Panorama({ aserraderos, resumen }: Props) {
   const valorAnio = anio == null ? promedioInicial : serie[anio];
 
   return (
-    <div className="pantalla-mapa">
+    <div className={`pantalla-mapa panorama ${hoja.clase}`}>
       <Mapa limites={VISTA_MAULE.bounds} relleno={{ left: 420, right: 80, bottom: 90 }} alCargar={alCargar} />
 
       <aside className="panel flotante panel-lateral">
+        <button {...hoja.asa} />
         <div className="panel-encabezado">
           <Marca />
           <span className="region">Maule</span>
@@ -227,7 +230,14 @@ export default function Panorama({ aserraderos, resumen }: Props) {
         </div>
 
         <section className="bloque-cifra">
-          <p className="secundario">Oferta de terceros que madura</p>
+          <p className="secundario con-ayuda">
+            Oferta de terceros que madura
+            <Ayuda titulo="Oferta de terceros">
+              Madera de plantaciones de pequeños y medianos propietarios del Maule que llega a edad de cosecha cada
+              año, en m³ de troza aserrable. Es la madera que una pyme aserradera puede comprar fuera de las grandes
+              empresas. Toca una barra para ver ese año en el mapa.
+            </Ayuda>
+          </p>
           <div className="cifra-linea">
             <span className="cifra-xl">{volumen(valorAnio)}</span>
             <span className="unidad">{anio == null ? "m³ por año" : `m³ en ${ANOS[anio]}`}</span>
@@ -248,7 +258,13 @@ export default function Panorama({ aserraderos, resumen }: Props) {
 
         <section className="bloque-lista">
           <div className="lista-encabezado">
-            <h2 className="titulo-m">Aserraderos</h2>
+            <h2 className="titulo-m con-ayuda">
+              Aserraderos
+              <Ayuda titulo="Porcentaje de cada aserradero">
+                Qué parte de su demanda anual cubriría con madera de terceros a {minutos} minutos en camión, promedio
+                2027–2031. Rojo es déficit (bajo 50 %), amarillo ajustado y verde holgado (sobre 100 %).
+              </Ayuda>
+            </h2>
             <div className="segmentado claro" role="group" aria-label="Orden de la lista">
               <button type="button" aria-pressed={pestana === "presionados"} onClick={() => setPestana("presionados")}>
                 Más presionados
@@ -318,6 +334,11 @@ export default function Panorama({ aserraderos, resumen }: Props) {
         >
           {reproduciendo ? <span className="icono-pausa" /> : <span className="icono-play" />}
         </button>
+        <Ayuda titulo="Línea de tiempo" arriba>
+          Muestra en el mapa la madera que madura cada año entre 2027 y 2036. Sin un año elegido, el mapa muestra el
+          promedio 2027–2031 (los años marcados). Toca un año para verlo solo, tócalo de nuevo para volver al
+          promedio, o usa ▶ para recorrerlos uno a uno.
+        </Ayuda>
         <div className="anios" role="group" aria-label="Año">
           {ANOS.map((a, i) => {
             const activo = anio == null ? i < 5 : anio === i;
@@ -337,7 +358,14 @@ export default function Panorama({ aserraderos, resumen }: Props) {
       </div>
 
       <div className="leyenda flotante">
-        <strong className="pequeno">Madera aserrable {anio == null ? "2027–2031" : ANOS[anio]}</strong>
+        <strong className="con-ayuda">
+          Madera aserrable {anio == null ? "2027–2031" : ANOS[anio]}
+          <Ayuda titulo="Qué muestra el mapa" arriba>
+            Cada cuadrado es 1 km². Mientras más oscuro, más m³ de madera de terceros maduran ahí. Los puntos negros
+            son aserraderos del Maule y los blancos, de regiones vecinas que compiten por la misma madera. Toca un
+            aserradero para abrir su ficha.
+          </Ayuda>
+        </strong>
         <div className="rampa" />
         <div className="ejes tenue">
           <span>Menos</span>

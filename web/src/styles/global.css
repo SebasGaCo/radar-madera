@@ -845,15 +845,6 @@ button {
     box-shadow: 0 -6px 24px rgb(11 26 31 / 12%);
   }
 
-  .panel-lateral::before {
-    content: "";
-    align-self: center;
-    flex: none;
-    width: 36px;
-    height: 5px;
-    border-radius: 3px;
-    background: #d9d8d3;
-  }
 
   .arriba-derecha {
     left: 16px;
@@ -982,6 +973,17 @@ button {
 }
 
 @media print {
+  /* Sin esto el navegador omite los fondos y desaparecen barras y pistas. */
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .asa,
+  .ayuda {
+    display: none !important;
+  }
+
   .mapa,
   .zoom,
   .arriba-derecha,
@@ -1066,7 +1068,7 @@ button {
 }
 
 .filtros .buscar {
-  width: 240px;
+  width: 190px;
 }
 
 .filtros .selector {
@@ -1264,4 +1266,138 @@ button {
   .tabla-cuerpo {
     overflow: visible;
   }
+}
+
+/* ---------- Ayudas ---------- */
+
+.con-ayuda {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ayuda {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+
+.ayuda-boton {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--linea);
+  background: var(--blanco);
+  color: var(--tinta-2);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+
+.ayuda-boton:hover,
+.ayuda-boton[aria-expanded="true"] {
+  border-color: var(--tinta);
+  color: var(--tinta);
+}
+
+.ayuda-globo {
+  position: fixed;
+  width: min(290px, calc(100vw - 24px));
+  padding: 12px 14px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--tinta-2);
+  text-align: left;
+  white-space: normal;
+  z-index: 20;
+}
+
+.ayuda-globo strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+.leyenda > strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.linea-tiempo .ayuda-boton {
+  width: 22px;
+  height: 22px;
+  font-size: 12px;
+}
+
+/* Pantallas grandes: la leyenda y la línea de tiempo crecen un poco. */
+@media (min-width: 1600px) {
+  .leyenda {
+    padding: 14px 16px;
+    gap: 10px;
+  }
+
+  .leyenda > strong {
+    font-size: 14px;
+  }
+
+  .simbolos,
+  .ejes {
+    font-size: 12.5px;
+  }
+
+  .rampa {
+    width: 240px;
+  }
+
+  .anios button {
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+}
+
+/* ---------- Hoja inferior del móvil ---------- */
+
+.asa {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .asa {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: none;
+    height: 26px;
+    margin: -10px -20px -8px;
+    touch-action: none;
+  }
+
+  .asa::before {
+    content: "";
+    width: 40px;
+    height: 5px;
+    border-radius: 3px;
+    background: #cfcdc6;
+  }
+
+  .panel-lateral {
+    transition: max-height 0.25s ease;
+  }
+
+  .plegada .panel-lateral {
+    max-height: 150px !important;
+    overflow: hidden;
+  }
+
+  .plegada .maplibregl-ctrl-bottom-left {
+    bottom: 150px !important;
+  }
+
 }

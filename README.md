@@ -6,7 +6,7 @@ Está pensado para pymes aserraderas, que compran trozas a pequeños y medianos 
 
 ## Qué responde
 
-- ¿Cuánta madera aserrable de terceros madura en los próximos 10 años a 60, 90 o 120 minutos de camión de mi aserradero?
+- ¿Cuánta madera aserrable de terceros madura en los próximos 10 años a 60, 90, 120 o 150 minutos de camión de mi aserradero?
 - ¿Cuántos aserraderos alcanzan esa misma madera y qué parte me correspondería según mi tamaño?
 - ¿Qué aserraderos del Maule tienen su abastecimiento más ajustado?
 

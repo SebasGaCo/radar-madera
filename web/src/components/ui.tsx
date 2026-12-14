@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import { type ReactNode, type TouchEvent as ToqueReact, useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { ANOS, type Minutos, UMBRALES } from "../lib/datos";
 
 export function Marca({ compacta = false }: { compacta?: boolean }) {
@@ -112,4 +113,124 @@ export function Fila({ izquierda, derecha }: { izquierda: ReactNode; derecha: Re
       <strong>{derecha}</strong>
     </div>
   );
+}
+
+/**
+ * Botón "?" con una explicación breve que se abre al tocarlo y se cierra al tocar fuera.
+ * El globo va en <body> con posición fija: así no lo recortan paneles con desplazamiento ni lo
+ * descoloca un ancestro con transform.
+ */
+export function Ayuda({ titulo, children, arriba = false }: { titulo: string; children: ReactNode; arriba?: boolean }) {
+  const [pos, setPos] = useState<{ left: number; top?: number; bottom?: number } | null>(null);
+  const caja = useRef<HTMLSpanElement>(null);
+  const boton = useRef<HTMLButtonElement>(null);
+  const globo = useRef<HTMLSpanElement>(null);
+  const abierta = pos != null;
+
+  const alternar = () => {
+    if (abierta || !boton.current) return setPos(null);
+    const r = boton.current.getBoundingClientRect();
+    const ancho = Math.min(290, window.innerWidth - 24);
+    const left = Math.max(12, Math.min(r.left - 12, window.innerWidth - ancho - 12));
+    setPos(arriba ? { left, bottom: window.innerHeight - r.top + 8 } : { left, top: r.bottom + 8 });
+  };
+
+  useEffect(() => {
+    if (!abierta) return;
+    const cerrar = (e: Event) => {
+      const t = e.target as Node;
+      if (!caja.current?.contains(t) && !globo.current?.contains(t)) setPos(null);
+    };
+    const escape = (e: KeyboardEvent) => e.key === "Escape" && setPos(null);
+    document.addEventListener("pointerdown", cerrar);
+    document.addEventListener("keydown", escape);
+    window.addEventListener("resize", cerrar);
+    document.addEventListener("scroll", cerrar, true);
+    return () => {
+      document.removeEventListener("pointerdown", cerrar);
+      document.removeEventListener("keydown", escape);
+      window.removeEventListener("resize", cerrar);
+      document.removeEventListener("scroll", cerrar, true);
+    };
+  }, [abierta]);
+
+  return (
+    <span className="ayuda" ref={caja}>
+      <button
+        ref={boton}
+        type="button"
+        className="ayuda-boton"
+        aria-label={`Qué es: ${titulo}`}
+        aria-expanded={abierta}
+        onClick={alternar}
+      >
+        ?
+      </button>
+      {pos &&
+        createPortal(
+          <span ref={globo} className="ayuda-globo flotante" role="dialog" aria-label={titulo} style={pos}>
+            <strong>{titulo}</strong>
+            {children}
+          </span>,
+          document.body,
+        )}
+    </span>
+  );
+}
+
+const ES_MOVIL = () => typeof window !== "undefined" && window.innerWidth <= 760;
+
+/**
+ * Hoja inferior del móvil: se pliega deslizando la manilla hacia abajo (o al mover el mapa)
+ * y se despliega tocándola o deslizándola hacia arriba.
+ */
+export function useHoja() {
+  const [plegada, setPlegada] = useState(false);
+  const inicio = useRef<number | null>(null);
+  const mapa = useRef<MapaConPaneo | null>(null);
+  const altoAbierta = useRef(0);
+  const estado = useRef(false);
+  const ALTO_PLEGADA = 150;
+
+  // Al plegar o desplegar con la manilla, el mapa se corre para que lo visible siga centrado.
+  const cambiar = (plegar: boolean, desdeMapa = false) => {
+    if (estado.current === plegar) return;
+    estado.current = plegar;
+    const panel = document.querySelector<HTMLElement>(".panel-lateral");
+    if (plegar && panel) altoAbierta.current = panel.getBoundingClientRect().height;
+    const delta = (altoAbierta.current - ALTO_PLEGADA) / 2;
+    if (!desdeMapa && delta > 0) mapa.current?.panBy([0, plegar ? -delta : delta], { duration: 250 });
+    setPlegada(plegar);
+  };
+
+  const asa = {
+    className: "asa",
+    type: "button" as const,
+    "aria-label": plegada ? "Mostrar panel" : "Minimizar panel",
+    "aria-expanded": !plegada,
+    onClick: () => cambiar(!plegada),
+    onTouchStart: (e: ToqueReact) => {
+      inicio.current = e.touches[0].clientY;
+    },
+    onTouchEnd: (e: ToqueReact) => {
+      if (inicio.current == null) return;
+      const dy = e.changedTouches[0].clientY - inicio.current;
+      inicio.current = null;
+      if (Math.abs(dy) < 24) return; // un toque: lo resuelve onClick
+      e.preventDefault();
+      cambiar(dy > 0);
+    },
+  };
+  // Al arrastrar el mapa en el teléfono, la hoja se pliega sola (sin mover el mapa).
+  const plegarAlMoverMapa = useCallback((m: MapaConPaneo) => {
+    mapa.current = m;
+    m.on("dragstart", () => ES_MOVIL() && cambiar(true, true));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return { plegada, asa, plegarAlMoverMapa, clase: plegada ? "plegada" : "" };
+}
+
+interface MapaConPaneo {
+  on: (evento: string, fn: () => void) => unknown;
+  panBy: (desplazamiento: [number, number], opciones?: { duration: number }) => unknown;
 }

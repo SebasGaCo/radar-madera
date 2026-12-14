@@ -1,5 +1,5 @@
-export type Minutos = 60 | 90 | 120;
-export const UMBRALES: Minutos[] = [60, 90, 120];
+export type Minutos = 60 | 90 | 120 | 150;
+export const UMBRALES: Minutos[] = [60, 90, 120, 150];
 export const ANOS = [2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035, 2036];
 export const REGION = 7;
 
@@ -23,6 +23,9 @@ export interface Aserradero {
   accesible120: number[];
   asignada120: number[];
   competidores120: number;
+  accesible150: number[];
+  asignada150: number[];
+  competidores150: number;
 }
 
 export interface Resumen {

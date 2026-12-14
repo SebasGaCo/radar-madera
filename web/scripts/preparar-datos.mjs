@@ -21,6 +21,7 @@ rmSync(salida, { recursive: true, force: true });
 
 // Celdas de 1 km: solo las que tienen pino aserrable en algún año.
 // Formato: [id, lon, lat, aserrable_2027, ..., aserrable_2036]
+const resumenModelo = leer("resumen.json");
 const celdas = leer("celdas.geojson");
 const filas = [];
 for (const f of celdas.features) {
@@ -49,7 +50,7 @@ const aserraderos = leer("aserraderos.geojson").features.map((f) => {
     lon: redondear(f.geometry.coordinates[0], 5),
     lat: redondear(f.geometry.coordinates[1], 5),
   };
-  for (const m of [60, 90, 120]) {
+  for (const m of resumenModelo.umbrales_minutos) {
     fila[`accesible${m}`] = lista(p[`accesible_${m}`]);
     fila[`asignada${m}`] = lista(p[`asignada_${m}`]);
     fila[`competidores${m}`] = p[`competidores_${m}`];
@@ -65,7 +66,7 @@ for (const [indice, pares] of Object.entries(alcance)) {
   escribir(`alcance/${id}.json`, pares.filter(([c]) => conOferta.has(c)));
 }
 
-const resumen = leer("resumen.json");
+const resumen = resumenModelo;
 escribir("resumen.json", {
   anos: resumen.anos,
   umbrales: resumen.umbrales_minutos,

@@ -256,7 +256,7 @@ def main(argv: list[str] | None = None) -> int:
     }
     with open(WEB_DATOS / "resumen.json", "w", encoding="utf-8") as f:
         json.dump(resumen, f, ensure_ascii=False, indent=1)
-    _paso("Listo. Abre el visor con: uv run python -m http.server -d web 8000")
+    _paso("Listo. Para el sitio: cd web, npm run datos y npm run dev")
     return 0
 
 

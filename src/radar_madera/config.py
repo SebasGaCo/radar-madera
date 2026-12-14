@@ -29,7 +29,7 @@ ANO_INICIO = 2027
 HORIZONTE_ANOS = 10
 
 # Umbrales de tiempo de viaje de camión (minutos) para zonas de abastecimiento.
-UMBRALES_MINUTOS = (60, 90, 120)
+UMBRALES_MINUTOS = (60, 90, 120, 150)
 
 # Tamaño de celda (m) para agregar la oferta en el visor web.
 CELDA_M = 1000

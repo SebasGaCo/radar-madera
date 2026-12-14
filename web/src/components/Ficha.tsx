@@ -18,19 +18,25 @@ import {
 } from "../lib/datos";
 import { aserraderosGeoJSON, CAPA_ROTULOS, cargarJSON, celdasGeoJSON } from "../lib/mapa";
 import Mapa from "./Mapa";
-import { BarrasAnuales, Fila, Pista, SelectorTiempo } from "./ui";
+import { Ayuda, BarrasAnuales, Fila, Pista, SelectorTiempo, useHoja } from "./ui";
+
+type Vecino = Pick<Aserradero, "id" | "lon" | "lat" | "nombre" | "ciudad" | "rango">;
 
 interface Props {
   aserradero: Aserradero;
-  vecinos: Pick<Aserradero, "id" | "lon" | "lat">[];
+  vecinos: Vecino[];
 }
 
-const COLOR_BANDA = ["#0C4254", "#3F8C8E", "#9CC7C0"];
+/** Un color por banda de tiempo en camión: hasta 60, 60–90, 90–120 y 120–150 min. */
+const COLOR_BANDA = ["#0C4254", "#2F7F85", "#6FAEA8", "#B5D6D0"];
+const BANDAS = UMBRALES.map((m, i) => (i === 0 ? `hasta ${m} min` : `${UMBRALES[i - 1]}–${m} min`));
 
 export default function Ficha({ aserradero: a, vecinos }: Props) {
   const [minutos, setMinutos] = useState<Minutos>(90);
   const mapaRef = useRef<MapaMaplibre | null>(null);
   const [listo, setListo] = useState(false);
+  const [vecino, setVecino] = useState<{ v: Vecino; x: number; y: number } | null>(null);
+  const hoja = useHoja();
 
   const c = cobertura(a, minutos);
   const est = estado(c);
@@ -47,6 +53,7 @@ export default function Ficha({ aserradero: a, vecinos }: Props) {
   const alCargar = useCallback(
     async (mapa: MapaMaplibre) => {
       mapaRef.current = mapa;
+      hoja.plegarAlMoverMapa(mapa);
       const [celdas, alcance] = await Promise.all([
         cargarJSON<Celda[]>("/datos/celdas.json"),
         cargarJSON<[number, number][]>(`/datos/alcance/${a.id}.json`),
@@ -55,6 +62,8 @@ export default function Ficha({ aserradero: a, vecinos }: Props) {
       const enAlcance = celdas.filter((c) => minutosPorCelda.has(c[0]));
       const datos = celdasGeoJSON(enAlcance, (c) => ({ min: minutosPorCelda.get(c[0]) ?? 999 }));
 
+      const pasos: (string | number)[] = [];
+      UMBRALES.slice(0, -1).forEach((m, i) => pasos.push(m + 0.5, COLOR_BANDA[i + 1]));
       mapa.addSource("alcance", { type: "geojson", data: datos });
       mapa.addLayer(
         {
@@ -62,13 +71,14 @@ export default function Ficha({ aserradero: a, vecinos }: Props) {
           type: "fill",
           source: "alcance",
           paint: {
-            "fill-color": ["step", ["get", "min"], COLOR_BANDA[0], 60.5, COLOR_BANDA[1], 90.5, COLOR_BANDA[2]],
+            "fill-color": ["step", ["get", "min"], COLOR_BANDA[0], ...pasos] as never,
             "fill-opacity": 0.9,
           },
         },
         CAPA_ROTULOS,
       );
 
+      const porId = new Map(vecinos.map((v) => [v.id, v]));
       mapa.addSource("vecinos", {
         type: "geojson",
         data: aserraderosGeoJSON(
@@ -81,12 +91,49 @@ export default function Ficha({ aserradero: a, vecinos }: Props) {
         type: "circle",
         source: "vecinos",
         paint: {
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 7, 2.5, 11, 5],
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 7, 3, 11, 6],
           "circle-color": "#16181A",
           "circle-stroke-color": "#FFFFFF",
-          "circle-stroke-width": 1.2,
+          "circle-stroke-width": 1.5,
         },
       });
+      // Zona de toque más grande e invisible: los puntos son chicos para un dedo.
+      mapa.addLayer({
+        id: "vecinos-toque",
+        type: "circle",
+        source: "vecinos",
+        paint: { "circle-radius": 14, "circle-color": "#000000", "circle-opacity": 0 },
+      });
+      mapa.addLayer({
+        id: "vecino-activo",
+        type: "circle",
+        source: "vecinos",
+        filter: ["==", ["get", "id"], -1],
+        paint: {
+          "circle-radius": 8,
+          "circle-color": "#16181A",
+          "circle-stroke-color": "#E8551F",
+          "circle-stroke-width": 3,
+        },
+      });
+      mapa.on("mousemove", "vecinos-toque", (e) => {
+        const f = e.features?.[0];
+        const v = f && porId.get(Number(f.properties.id));
+        if (!v) return;
+        mapa.getCanvas().style.cursor = "pointer";
+        mapa.setFilter("vecino-activo", ["==", ["get", "id"], v.id]);
+        setVecino({ v, x: e.point.x, y: e.point.y });
+      });
+      mapa.on("mouseleave", "vecinos-toque", () => {
+        mapa.getCanvas().style.cursor = "";
+        mapa.setFilter("vecino-activo", ["==", ["get", "id"], -1]);
+        setVecino(null);
+      });
+      mapa.on("click", "vecinos-toque", (e) => {
+        const f = e.features?.[0];
+        if (f) window.location.href = `/aserradero/${f.properties.id}/`;
+      });
+
       mapa.addSource("este", { type: "geojson", data: aserraderosGeoJSON([a], () => ({})) });
       mapa.addLayer({
         id: "este-halo",
@@ -106,11 +153,12 @@ export default function Ficha({ aserradero: a, vecinos }: Props) {
         },
       });
 
-      // Ajusta la vista a la madera alcanzable en 120 min.
-      if (enAlcance.length) {
-        const lons = enAlcance.map((c) => c[1]);
-        const lats = enAlcance.map((c) => c[2]);
-        const panelAncho = window.innerWidth > 760 ? 470 : 20;
+      // Encuadra la madera a 120 min o menos; la banda de 150 queda alrededor, visible al alejar.
+      const encuadre = enAlcance.filter((c) => (minutosPorCelda.get(c[0]) ?? 999) <= 120);
+      if (encuadre.length) {
+        const lons = encuadre.map((c) => c[1]);
+        const lats = encuadre.map((c) => c[2]);
+        const escritorio = window.innerWidth > 760;
         mapa.fitBounds(
           [
             [Math.min(...lons, a.lon), Math.min(...lats, a.lat)],
@@ -118,10 +166,10 @@ export default function Ficha({ aserradero: a, vecinos }: Props) {
           ],
           {
             padding: {
-              left: panelAncho,
-              right: 60,
+              left: escritorio ? 470 : 20,
+              right: escritorio ? 60 : 20,
               top: 80,
-              bottom: window.innerWidth > 760 ? 90 : window.innerHeight * 0.55,
+              bottom: escritorio ? 90 : Math.round(window.innerHeight * 0.6),
             },
             duration: 0,
           },
@@ -129,7 +177,7 @@ export default function Ficha({ aserradero: a, vecinos }: Props) {
       }
       setListo(true);
     },
-    [a, vecinos],
+    [a, vecinos, hoja.plegarAlMoverMapa],
   );
 
   // Las celdas fuera del tiempo elegido se atenúan.
@@ -140,10 +188,11 @@ export default function Ficha({ aserradero: a, vecinos }: Props) {
   }, [minutos, listo]);
 
   return (
-    <div className="pantalla-mapa ficha">
+    <div className={`pantalla-mapa ficha ${hoja.clase}`}>
       <Mapa limites={limites} relleno={{ left: 470 }} alCargar={alCargar} />
 
       <aside className="panel flotante panel-lateral panel-ficha">
+        <button {...hoja.asa} />
         <a className="volver secundario" href="/">
           ← Panorama del Maule
         </a>
@@ -156,7 +205,15 @@ export default function Ficha({ aserradero: a, vecinos }: Props) {
         </header>
 
         <section className="bloque-cifra">
-          <p className="secundario">Demanda cubierta con madera de terceros a {minutos} min</p>
+          <p className="secundario con-ayuda">
+            Demanda cubierta con madera de terceros a {minutos} min
+            <Ayuda titulo="Demanda cubierta">
+              Qué parte de la madera que necesita este aserradero al año podría comprar a pequeños y medianos
+              propietarios dentro de {minutos} minutos en camión, promedio 2027–2031. La demanda se estima como el
+              doble de su capacidad declarada a INFOR. Bajo 50 % es déficit, entre 50 y 100 % está ajustado y sobre
+              100 % está holgado.
+            </Ayuda>
+          </p>
           <div className="cifra-linea">
             <span className="cifra-xl" style={{ color: COLOR_ESTADO[est] }}>
               {pct(c)}
@@ -177,7 +234,14 @@ export default function Ficha({ aserradero: a, vecinos }: Props) {
 
         <section>
           <div className="lista-encabezado">
-            <h2 className="titulo-m">Tu parte de la oferta, año a año</h2>
+            <h2 className="titulo-m con-ayuda">
+              Tu parte de la oferta, año a año
+              <Ayuda titulo="Tu parte de la oferta">
+                Cada barra es la madera que te correspondería ese año, en m³. Los años oscuros (2027–2031) son el
+                período que usa la cifra de arriba. La línea punteada es tu demanda: si las barras no llegan a ella,
+                ese año te faltaría madera.
+              </Ayuda>
+            </h2>
             <span className="tenue pequeno">m³</span>
           </div>
           <BarrasAnuales
@@ -197,7 +261,14 @@ export default function Ficha({ aserradero: a, vecinos }: Props) {
         </section>
 
         <section>
-          <h2 className="titulo-m">Si amplías el radio de compra</h2>
+          <h2 className="titulo-m con-ayuda">
+            Si amplías el radio de compra
+            <Ayuda titulo="Radio de compra">
+              Cuánto de tu demanda cubrirías comprando más lejos. Ojo: el modelo supone que los demás aserraderos
+              también compran a esa distancia, así que al ampliar el radio aparece más madera pero también más
+              competencia. A 150 minutos casi todo el Maule compite por la misma madera.
+            </Ayuda>
+          </h2>
           <div className="radios">
             {UMBRALES.map((m) => {
               const cm = cobertura(a, m);
@@ -205,7 +276,7 @@ export default function Ficha({ aserradero: a, vecinos }: Props) {
               return (
                 <button key={m} type="button" className="radio" aria-pressed={activo} onClick={() => setMinutos(m)}>
                   <span className="radio-etiqueta">{m} min</span>
-                  <Pista fraccion={cm} color={activo ? COLOR_ESTADO[estado(cm)] : "#D9D6CE"} />
+                  <Pista fraccion={cm} color={activo ? COLOR_ESTADO[estado(cm)] : "#C9C6BD"} />
                   <strong style={{ color: activo ? COLOR_ESTADO[estado(cm)] : undefined }}>{pct(cm)}</strong>
                 </button>
               );
@@ -235,9 +306,16 @@ export default function Ficha({ aserradero: a, vecinos }: Props) {
       </div>
 
       <div className="leyenda flotante">
-        <strong className="pequeno">Plantaciones con madera madura, según tiempo en camión</strong>
+        <strong className="con-ayuda">
+          Madera madura según tiempo en camión
+          <Ayuda titulo="Qué muestra el mapa" arriba>
+            Cada cuadrado es 1 km² con plantaciones de terceros que llegan a edad de cosecha entre 2027 y 2031. El
+            color indica cuánto se demora un camión desde este aserradero. Lo que queda fuera del tiempo elegido se
+            ve más claro. Toca un punto negro para abrir la ficha de ese aserradero.
+          </Ayuda>
+        </strong>
         <div className="simbolos">
-          {["hasta 60 min", "60–90 min", "90–120 min"].map((t, i) => (
+          {BANDAS.map((t, i) => (
             <span key={t}>
               <i className="punto cuadrado" style={{ background: COLOR_BANDA[i] }} /> {t}
             </span>
@@ -247,6 +325,16 @@ export default function Ficha({ aserradero: a, vecinos }: Props) {
           </span>
         </div>
       </div>
+
+      {vecino && (
+        <div className="tooltip-mapa flotante" style={{ left: vecino.x, top: vecino.y }}>
+          <strong>{vecino.v.nombre}</strong>
+          <div className="tenue pequeno">
+            {vecino.v.ciudad} · {rangoCorto(vecino.v.rango)} m³/año
+          </div>
+          <span className="enlace pequeno">Clic para ver su ficha →</span>
+        </div>
+      )}
     </div>
   );
 }

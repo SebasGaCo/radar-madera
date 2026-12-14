@@ -17,7 +17,7 @@ import {
 } from "../lib/datos";
 import { aserraderosGeoJSON, VISTA_MAULE } from "../lib/mapa";
 import Mapa from "./Mapa";
-import { Marca, Pista, SelectorTiempo } from "./ui";
+import { Ayuda, Marca, Pista, SelectorTiempo } from "./ui";
 
 interface Props {
   aserraderos: Aserradero[];
@@ -197,7 +197,15 @@ export default function Explorador({ aserraderos }: Props) {
         <header className="tabla-titulo">
           <div>
             <h1 className="titulo-l">Aserraderos del Maule</h1>
-            <p className="tenue">Cuánto de su demanda cubre la madera de terceros, promedio 2027–2031</p>
+            <p className="tenue con-ayuda">
+              Cuánto de su demanda cubre la madera de terceros, promedio 2027–2031
+              <Ayuda titulo="Cómo leer la tabla">
+                Cobertura: qué parte de la demanda anual del aserradero cubriría con madera de pequeños y medianos
+                propietarios dentro del tiempo elegido. Desde 2032: la misma cobertura para 2032–2036, cuando la oferta
+                baja. Competidores: otros aserraderos que alcanzan parte de esa misma madera. La demanda se estima como el
+                doble de la capacidad declarada a INFOR.
+              </Ayuda>
+            </p>
           </div>
           <button type="button" className="boton boton-contorno" onClick={descargar}>
             Descargar Excel
