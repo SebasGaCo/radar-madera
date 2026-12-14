@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Datos descargados y generados (se reproducen con los scripts)
+data/raw/
+data/interim/
+data/processed/
+
+# Datos del visor: se generan con el pipeline
+web/data/
+
+# Sistema
+.DS_Store
+Thumbs.db
+

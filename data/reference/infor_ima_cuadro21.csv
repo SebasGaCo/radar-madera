@@ -1,0 +1,253 @@
+esquema,edad_referencia,especie,objetivo,zona,sitio,ima_m3_ha_ano
+1,20,Pinus radiata,pulpable,1,1,24
+1,20,Pinus radiata,pulpable,1,2,19
+1,20,Pinus radiata,pulpable,1,3,15
+1,20,Pinus radiata,pulpable,1,4,10
+1,20,Pinus radiata,pulpable,2,1,28
+1,20,Pinus radiata,pulpable,2,2,23
+1,20,Pinus radiata,pulpable,2,3,19
+1,20,Pinus radiata,pulpable,2,4,13
+1,20,Pinus radiata,pulpable,4,1,30
+1,20,Pinus radiata,pulpable,4,2,24
+1,20,Pinus radiata,pulpable,4,3,21
+1,20,Pinus radiata,pulpable,4,4,18
+1,20,Pinus radiata,pulpable,5,1,14
+1,20,Pinus radiata,pulpable,5,2,11
+1,20,Pinus radiata,pulpable,5,3,9
+1,20,Pinus radiata,pulpable,5,4,7
+1,20,Pinus radiata,pulpable,6,1,30
+1,20,Pinus radiata,pulpable,6,2,24
+1,20,Pinus radiata,pulpable,6,3,22
+1,20,Pinus radiata,pulpable,6,4,16
+1,20,Pinus radiata,pulpable,7,1,29
+1,20,Pinus radiata,pulpable,7,2,24
+1,20,Pinus radiata,pulpable,7,3,21
+1,20,Pinus radiata,pulpable,7,4,17
+1,20,Pinus radiata,pulpable,9,1,33
+1,20,Pinus radiata,pulpable,9,2,26
+1,20,Pinus radiata,pulpable,9,3,20
+1,20,Pinus radiata,pulpable,9,4,15
+2,22,Pinus radiata,pulpable,1,1,23
+2,22,Pinus radiata,pulpable,1,2,19
+2,22,Pinus radiata,pulpable,1,3,14
+2,22,Pinus radiata,pulpable,1,4,10
+2,22,Pinus radiata,pulpable,2,1,27
+2,22,Pinus radiata,pulpable,2,2,22
+2,22,Pinus radiata,pulpable,2,3,18
+2,22,Pinus radiata,pulpable,2,4,13
+2,22,Pinus radiata,pulpable,4,1,28
+2,22,Pinus radiata,pulpable,4,2,23
+2,22,Pinus radiata,pulpable,4,3,20
+2,22,Pinus radiata,pulpable,4,4,16
+2,22,Pinus radiata,pulpable,5,1,13
+2,22,Pinus radiata,pulpable,5,2,11
+2,22,Pinus radiata,pulpable,5,3,9
+2,22,Pinus radiata,pulpable,5,4,7
+2,22,Pinus radiata,pulpable,6,1,28
+2,22,Pinus radiata,pulpable,6,2,22
+2,22,Pinus radiata,pulpable,6,3,19
+2,22,Pinus radiata,pulpable,6,4,14
+2,22,Pinus radiata,pulpable,7,1,27
+2,22,Pinus radiata,pulpable,7,2,23
+2,22,Pinus radiata,pulpable,7,3,20
+2,22,Pinus radiata,pulpable,7,4,15
+2,22,Pinus radiata,pulpable,9,1,31
+2,22,Pinus radiata,pulpable,9,2,23
+2,22,Pinus radiata,pulpable,9,3,17
+2,22,Pinus radiata,pulpable,9,4,13
+3,22,Pinus radiata,aserrable,1,1,22
+3,22,Pinus radiata,aserrable,1,2,17
+3,22,Pinus radiata,aserrable,1,3,13
+3,22,Pinus radiata,aserrable,1,4,9
+3,22,Pinus radiata,aserrable,2,1,25
+3,22,Pinus radiata,aserrable,2,2,20
+3,22,Pinus radiata,aserrable,2,3,16
+3,22,Pinus radiata,aserrable,2,4,11
+3,22,Pinus radiata,aserrable,4,1,26
+3,22,Pinus radiata,aserrable,4,2,20
+3,22,Pinus radiata,aserrable,4,3,17
+3,22,Pinus radiata,aserrable,4,4,14
+3,22,Pinus radiata,aserrable,5,1,11
+3,22,Pinus radiata,aserrable,5,2,9
+3,22,Pinus radiata,aserrable,5,3,7
+3,22,Pinus radiata,aserrable,5,4,6
+3,22,Pinus radiata,aserrable,6,1,25
+3,22,Pinus radiata,aserrable,6,2,20
+3,22,Pinus radiata,aserrable,6,3,16
+3,22,Pinus radiata,aserrable,6,4,12
+3,22,Pinus radiata,aserrable,7,1,25
+3,22,Pinus radiata,aserrable,7,2,21
+3,22,Pinus radiata,aserrable,7,3,18
+3,22,Pinus radiata,aserrable,7,4,13
+3,22,Pinus radiata,aserrable,9,1,27
+3,22,Pinus radiata,aserrable,9,2,20
+3,22,Pinus radiata,aserrable,9,3,16
+3,22,Pinus radiata,aserrable,9,4,11
+4,24,Pinus radiata,aserrable,1,1,22
+4,24,Pinus radiata,aserrable,1,2,18
+4,24,Pinus radiata,aserrable,1,3,14
+4,24,Pinus radiata,aserrable,1,4,10
+4,24,Pinus radiata,aserrable,2,1,26
+4,24,Pinus radiata,aserrable,2,2,22
+4,24,Pinus radiata,aserrable,2,3,18
+4,24,Pinus radiata,aserrable,2,4,13
+4,24,Pinus radiata,aserrable,4,1,26
+4,24,Pinus radiata,aserrable,4,2,21
+4,24,Pinus radiata,aserrable,4,3,18
+4,24,Pinus radiata,aserrable,4,4,15
+4,24,Pinus radiata,aserrable,5,1,12
+4,24,Pinus radiata,aserrable,5,2,10
+4,24,Pinus radiata,aserrable,5,3,8
+4,24,Pinus radiata,aserrable,5,4,6
+4,24,Pinus radiata,aserrable,6,1,25
+4,24,Pinus radiata,aserrable,6,2,20
+4,24,Pinus radiata,aserrable,6,3,17
+4,24,Pinus radiata,aserrable,6,4,13
+4,24,Pinus radiata,aserrable,7,1,26
+4,24,Pinus radiata,aserrable,7,2,22
+4,24,Pinus radiata,aserrable,7,3,19
+4,24,Pinus radiata,aserrable,7,4,14
+4,24,Pinus radiata,aserrable,9,1,29
+4,24,Pinus radiata,aserrable,9,2,22
+4,24,Pinus radiata,aserrable,9,3,17
+4,24,Pinus radiata,aserrable,9,4,12
+5,24,Pinus radiata,podado,1,1,20
+5,24,Pinus radiata,podado,1,2,16
+5,24,Pinus radiata,podado,1,3,12
+5,24,Pinus radiata,podado,1,4,9
+5,24,Pinus radiata,podado,2,1,23
+5,24,Pinus radiata,podado,2,2,19
+5,24,Pinus radiata,podado,2,3,16
+5,24,Pinus radiata,podado,2,4,11
+5,24,Pinus radiata,podado,4,1,23
+5,24,Pinus radiata,podado,4,2,18
+5,24,Pinus radiata,podado,4,3,15
+5,24,Pinus radiata,podado,4,4,13
+5,24,Pinus radiata,podado,5,1,10
+5,24,Pinus radiata,podado,5,2,8
+5,24,Pinus radiata,podado,5,3,6
+5,24,Pinus radiata,podado,5,4,5
+5,24,Pinus radiata,podado,6,1,22
+5,24,Pinus radiata,podado,6,2,17
+5,24,Pinus radiata,podado,6,3,15
+5,24,Pinus radiata,podado,6,4,11
+5,24,Pinus radiata,podado,7,1,23
+5,24,Pinus radiata,podado,7,2,18
+5,24,Pinus radiata,podado,7,3,16
+5,24,Pinus radiata,podado,7,4,12
+5,24,Pinus radiata,podado,9,1,25
+5,24,Pinus radiata,podado,9,2,19
+5,24,Pinus radiata,podado,9,3,14
+5,24,Pinus radiata,podado,9,4,10
+6,24,Pinus radiata,podado,1,1,17
+6,24,Pinus radiata,podado,1,2,14
+6,24,Pinus radiata,podado,1,3,10
+6,24,Pinus radiata,podado,1,4,8
+6,24,Pinus radiata,podado,2,1,20
+6,24,Pinus radiata,podado,2,2,17
+6,24,Pinus radiata,podado,2,3,13
+6,24,Pinus radiata,podado,2,4,10
+6,24,Pinus radiata,podado,4,1,24
+6,24,Pinus radiata,podado,4,2,17
+6,24,Pinus radiata,podado,4,3,16
+6,24,Pinus radiata,podado,4,4,13
+6,24,Pinus radiata,podado,5,1,9
+6,24,Pinus radiata,podado,5,2,7
+6,24,Pinus radiata,podado,5,3,6
+6,24,Pinus radiata,podado,5,4,5
+6,24,Pinus radiata,podado,6,1,21
+6,24,Pinus radiata,podado,6,2,17
+6,24,Pinus radiata,podado,6,3,14
+6,24,Pinus radiata,podado,6,4,10
+6,24,Pinus radiata,podado,7,1,21
+6,24,Pinus radiata,podado,7,2,17
+6,24,Pinus radiata,podado,7,3,15
+6,24,Pinus radiata,podado,7,4,11
+6,24,Pinus radiata,podado,9,1,23
+6,24,Pinus radiata,podado,9,2,18
+6,24,Pinus radiata,podado,9,3,14
+6,24,Pinus radiata,podado,9,4,10
+9,12,Eucalyptus globulus,pulpable,1,1,10
+9,12,Eucalyptus globulus,pulpable,1,2,8
+9,12,Eucalyptus globulus,pulpable,1,3,6
+9,12,Eucalyptus globulus,pulpable,1,4,5
+9,12,Eucalyptus globulus,pulpable,2,1,15
+9,12,Eucalyptus globulus,pulpable,2,2,11
+9,12,Eucalyptus globulus,pulpable,2,3,8
+9,12,Eucalyptus globulus,pulpable,2,4,8
+9,12,Eucalyptus globulus,pulpable,4,1,22
+9,12,Eucalyptus globulus,pulpable,4,2,20
+9,12,Eucalyptus globulus,pulpable,4,3,17
+9,12,Eucalyptus globulus,pulpable,4,4,16
+9,12,Eucalyptus globulus,pulpable,5,1,18
+9,12,Eucalyptus globulus,pulpable,5,2,15
+9,12,Eucalyptus globulus,pulpable,5,3,11
+9,12,Eucalyptus globulus,pulpable,5,4,7
+9,12,Eucalyptus globulus,pulpable,6,1,29
+9,12,Eucalyptus globulus,pulpable,6,2,25
+9,12,Eucalyptus globulus,pulpable,6,3,23
+9,12,Eucalyptus globulus,pulpable,6,4,17
+9,12,Eucalyptus globulus,pulpable,7,1,22
+9,12,Eucalyptus globulus,pulpable,7,2,17
+9,12,Eucalyptus globulus,pulpable,7,3,15
+9,12,Eucalyptus globulus,pulpable,7,4,11
+9,12,Eucalyptus globulus,pulpable,9,1,23
+9,12,Eucalyptus globulus,pulpable,9,2,20
+9,12,Eucalyptus globulus,pulpable,9,3,17
+9,12,Eucalyptus globulus,pulpable,9,4,13
+10,14,Eucalyptus nitens,pulpable,1,1,21
+10,14,Eucalyptus nitens,pulpable,1,2,14
+10,14,Eucalyptus nitens,pulpable,1,3,14
+10,14,Eucalyptus nitens,pulpable,1,4,12
+10,14,Eucalyptus nitens,pulpable,2,1,20
+10,14,Eucalyptus nitens,pulpable,2,2,18
+10,14,Eucalyptus nitens,pulpable,2,3,16
+10,14,Eucalyptus nitens,pulpable,2,4,16
+10,14,Eucalyptus nitens,pulpable,4,1,39
+10,14,Eucalyptus nitens,pulpable,4,2,34
+10,14,Eucalyptus nitens,pulpable,4,3,30
+10,14,Eucalyptus nitens,pulpable,4,4,23
+10,14,Eucalyptus nitens,pulpable,5,1,21
+10,14,Eucalyptus nitens,pulpable,5,2,18
+10,14,Eucalyptus nitens,pulpable,5,3,15
+10,14,Eucalyptus nitens,pulpable,5,4,12
+10,14,Eucalyptus nitens,pulpable,6,1,44
+10,14,Eucalyptus nitens,pulpable,6,2,37
+10,14,Eucalyptus nitens,pulpable,6,3,30
+10,14,Eucalyptus nitens,pulpable,6,4,22
+10,14,Eucalyptus nitens,pulpable,7,1,37
+10,14,Eucalyptus nitens,pulpable,7,2,34
+10,14,Eucalyptus nitens,pulpable,7,3,26
+10,14,Eucalyptus nitens,pulpable,7,4,18
+10,14,Eucalyptus nitens,pulpable,9,1,45
+10,14,Eucalyptus nitens,pulpable,9,2,40
+10,14,Eucalyptus nitens,pulpable,9,3,35
+10,14,Eucalyptus nitens,pulpable,9,4,28
+11,14,sin etiqueta en el PDF,pulpable,1,1,16
+11,14,sin etiqueta en el PDF,pulpable,1,2,11
+11,14,sin etiqueta en el PDF,pulpable,1,3,10
+11,14,sin etiqueta en el PDF,pulpable,1,4,9
+11,14,sin etiqueta en el PDF,pulpable,2,1,17
+11,14,sin etiqueta en el PDF,pulpable,2,2,14
+11,14,sin etiqueta en el PDF,pulpable,2,3,12
+11,14,sin etiqueta en el PDF,pulpable,2,4,12
+11,14,sin etiqueta en el PDF,pulpable,4,1,32
+11,14,sin etiqueta en el PDF,pulpable,4,2,28
+11,14,sin etiqueta en el PDF,pulpable,4,3,25
+11,14,sin etiqueta en el PDF,pulpable,4,4,21
+11,14,sin etiqueta en el PDF,pulpable,5,1,20
+11,14,sin etiqueta en el PDF,pulpable,5,2,17
+11,14,sin etiqueta en el PDF,pulpable,5,3,13
+11,14,sin etiqueta en el PDF,pulpable,5,4,10
+11,14,sin etiqueta en el PDF,pulpable,6,1,37
+11,14,sin etiqueta en el PDF,pulpable,6,2,32
+11,14,sin etiqueta en el PDF,pulpable,6,3,27
+11,14,sin etiqueta en el PDF,pulpable,6,4,20
+11,14,sin etiqueta en el PDF,pulpable,7,1,29
+11,14,sin etiqueta en el PDF,pulpable,7,2,25
+11,14,sin etiqueta en el PDF,pulpable,7,3,21
+11,14,sin etiqueta en el PDF,pulpable,7,4,14
+11,14,sin etiqueta en el PDF,pulpable,9,1,34
+11,14,sin etiqueta en el PDF,pulpable,9,2,30
+11,14,sin etiqueta en el PDF,pulpable,9,3,26
+11,14,sin etiqueta en el PDF,pulpable,9,4,21

@@ -1,0 +1,31 @@
+cod_comuna,comuna,zona,criterio
+7102,Constitución,2,secano costero
+7103,Curepto,2,secano costero
+7104,Empedrado,2,secano costero
+7202,Chanco,2,secano costero
+7203,Pelluhue,2,secano costero
+7303,Licantén,2,secano costero
+7309,Vichuquén,2,secano costero
+7201,Cauquenes,1,secano interior
+7302,Hualañé,1,secano interior
+7307,Sagrada Familia,1,secano interior
+7305,Rauco,1,secano interior
+7107,Pencahue,1,secano interior
+7406,San Javier,1,secano interior
+7105,Maule,1,secano interior / valle
+7101,Talca,1,valle
+7407,Villa Alegre,1,valle
+7301,Curicó,1,valle
+7308,Teno,1,valle
+7106,Pelarco,4,precordillera
+7110,San Rafael,4,precordillera
+7304,Molina,4,precordillera
+7306,Romeral,4,precordillera
+7108,Río Claro,4,precordillera
+7109,San Clemente,4,precordillera
+7402,Colbún,4,precordillera
+7408,Yerbas Buenas,4,precordillera
+7401,Linares,4,precordillera
+7403,Longaví,4,precordillera
+7404,Parral,4,precordillera
+7405,Retiro,4,precordillera

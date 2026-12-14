@@ -1,0 +1,41 @@
+[project]
+name = "radar-madera"
+version = "0.1.0"
+description = "Radar de abastecimiento de madera: oferta proyectada de plantaciones alrededor de cada aserradero (piloto Región del Maule)"
+readme = "README.md"
+authors = [
+    { name = "Sebas", email = "50359063+SebasGaCo@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb>=2.0.1",
+    "geopandas>=1.2.1",
+    "networkx>=3.7",
+    "numpy>=2.5.5",
+    "openpyxl>=3.1.5",
+    "pandas>=3.1.2",
+    "pyogrio>=0.13.0",
+    "pypdf>=7.3.1",
+    "pyproj>=3.8.0",
+    "rasterio>=1.5.2",
+    "requests>=2.34.2",
+    "scipy>=1.18.1",
+    "shapely>=2.2.0",
+]
+
+[project.scripts]
+radar-descargar = "radar_madera.descarga:main"
+radar-pipeline = "radar_madera.pipeline:main"
+
+[tool.ruff]
+line-length = 110
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
