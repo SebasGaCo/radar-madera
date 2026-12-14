@@ -237,8 +237,8 @@ export default function Ficha({ aserradero: a, vecinos }: Props) {
             <h2 className="titulo-m con-ayuda">
               Tu parte de la oferta, año a año
               <Ayuda titulo="Tu parte de la oferta">
-                Cada barra es la madera que te correspondería ese año, en m³. Los años oscuros (2027–2031) son el
-                período que usa la cifra de arriba. La línea punteada es tu demanda: si las barras no llegan a ella,
+                Cada barra es la madera que te correspondería ese año, en m³, ya repartida con tus competidores. Los años
+                oscuros (2027–2031) son el período que usa la cifra de arriba. La línea punteada es tu demanda: si las barras no llegan a ella,
                 ese año te faltaría madera.
               </Ayuda>
             </h2>
@@ -249,8 +249,8 @@ export default function Ficha({ aserradero: a, vecinos }: Props) {
             referencia={a.demanda}
             etiquetaReferencia={`Tu demanda: ${volumen(a.demanda)} m³`}
             alto={110}
-            colorFuerte="var(--oferta-5)"
-            colorSuave="var(--oferta-3)"
+            colorFuerte="var(--grafico-fuerte)"
+            colorSuave="var(--grafico-suave)"
           />
         </section>
 

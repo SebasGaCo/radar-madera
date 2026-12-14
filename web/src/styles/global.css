@@ -25,6 +25,10 @@
   --seleccion: #e8551f;
   --seleccion-fondo: #fbefe9;
 
+  /* Gráfico de la ficha: neutro para no confundirse con las bandas de tiempo del mapa. */
+  --grafico-fuerte: #4a4f55;
+  --grafico-suave: #d3d0c8;
+
   --sombra: 0 10px 30px rgb(11 26 31 / 10%), 0 1px 2px rgb(11 26 31 / 6%);
   --borde: 1px solid rgb(0 0 0 / 7%);
   --borde-control: 1px solid rgb(0 0 0 / 12%);
