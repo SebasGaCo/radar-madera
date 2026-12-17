@@ -36,7 +36,7 @@ from .config import (
     WEB_DATOS,
     asegurar_carpetas,
 )
-from .oferta import asignar_zona, cargar_pymp, proyectar, superficie_por_edad
+from .oferta import asignar_zona, cargar_pymp, proyectar, superficie_por_edad, zonas_mns
 from .perdidas import fraccion_perdida_hansen, fraccion_quemada
 
 ANO_CAPA_PYMP = 2022
@@ -153,7 +153,8 @@ def main(argv: list[str] | None = None) -> int:
     _paso("Cargando plantaciones de pequeños y medianos propietarios (INFOR PYMP 2022)")
     pl = cargar_pymp(buscar_archivo(f"pymp_07_{ANO_CAPA_PYMP}", "*.shp"))
     comunas, campo_cod = cargar_comunas()
-    pl = asignar_zona(pl, comunas, campo_cod)
+    zonas = zonas_mns(buscar_archivo("mns_zonas_pino", "*.shp"))
+    pl = asignar_zona(pl, comunas, campo_cod, zonas)
 
     _paso("Descontando cosechas e incendios no reflejados en la capa (Hansen 2001-2024 y CONAF)")
     # Una pérdida de cobertura cuenta si ocurre después de la fecha de la capa o, en rodales

@@ -202,8 +202,9 @@ export default function Explorador({ aserraderos }: Props) {
               <Ayuda titulo="Cómo leer la tabla">
                 Cobertura: qué parte de la demanda anual del aserradero cubriría con madera de pequeños y medianos
                 propietarios dentro del tiempo elegido. Desde 2032: la misma cobertura para 2032–2036, cuando la oferta
-                baja. Competidores: otros aserraderos que alcanzan parte de esa misma madera. La demanda se estima como el
-                doble de la capacidad declarada a INFOR.{" "}
+                baja. Competidores: otros aserraderos que alcanzan parte de esa misma madera. La demanda se estima como 1,94 veces
+                la capacidad declarada a INFOR, la relación entre trozos consumidos y madera producida por el aserrío en
+                2024.{" "}
                 <a className="enlace" href="/metodologia/#demanda">
                   Cómo se calcula →
                 </a>
@@ -296,8 +297,8 @@ export default function Explorador({ aserraderos }: Props) {
           </div>
         </div>
         <p className="tabla-pie tenue pequeno">
-          {visibles.length} de {aserraderos.length} aserraderos · Demanda de trozo estimada como el doble de la capacidad
-          declarada a INFOR
+          {visibles.length} de {aserraderos.length} aserraderos · Demanda de trozo estimada como 1,94 veces la
+          capacidad declarada a INFOR
         </p>
       </section>
 

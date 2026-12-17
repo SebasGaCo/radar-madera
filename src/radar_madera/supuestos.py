@@ -1,7 +1,13 @@
 """Supuestos técnicos del modelo, con su fuente.
 
 Todo número que cambie el resultado vive aquí, para poder revisarlo y
-ajustarlo en un solo lugar.
+ajustarlo en un solo lugar. Cada valor indica si sale de una fuente oficial
+(documento, cuadro y página) o si es un supuesto propio del modelo.
+
+Fuente principal: INFOR (2022). Disponibilidad de madera en plantaciones de pino
+radiata y eucaliptos, regiones de Valparaíso a Los Lagos, período 2021-2051.
+Informe Técnico N° 261. https://doi.org/10.52904/20.500.12220/32647
+(en adelante, "IT 261").
 """
 
 from __future__ import annotations
@@ -25,37 +31,70 @@ class Manejo:
     fraccion_aserrable: float  # parte del volumen que sirve a un aserradero
 
 
-# Edades de cosecha: INFOR (2022), Informe Técnico 261, Cuadro 27.
-#   pino aserrable 20-24, pulpable 18-23, podado 22-26; E. globulus 12-18; E. nitens 13-18.
-# Para terceros (pequeños y medianos propietarios) se usa el esquema aserrable
-# de 22 años y una ventana 20-24, que es el manejo intermedio.
-# La fracción aserrable de pino: a nivel nacional INFOR proyecta 1,8 M m³ podado +
-# 14,9 M m³ aserrable de 24,5 M m³ de pino (68%). Para terceros, con menos manejo,
-# se supone 60%. El eucalipto se considera pulpable.
+# Edades de cosecha: IT 261, Cuadro 27 (sección 4.8). INFOR no las distingue por
+#   tipo de propietario "debido a la similitud de los valores de cosecha".
+#   Pino aserrable 20-24, pulpable 18-23, podado 22-26; E. globulus 12-18; E. nitens 13-18.
+# Esquema de rendimiento del pino: se usa el aserrable de 22 años (esquema 3 del Cuadro 21)
+#   con su ventana 20-24. Elegir un solo esquema para todo el pino es un SUPUESTO PROPIO:
+#   INFOR publica la superficie por esquema solo a nivel nacional (Cuadro 14).
+# Fracción aserrable del pino (trozo aserrable + podado sobre el total de pino) para
+#   pequeños y medianos propietarios: IT 261, Apéndice 5 (disponibilidad media anual por
+#   tipo de propietario y producto, escenario Base 2022), cifras nacionales en m³ssc:
+#     medianos: podado 41.160 + aserrable 1.303.218 + pulpable 854.851
+#     pequeños: podado 22.669 + aserrable 2.129.461 + pulpable 1.313.899
+#     (41.160 + 1.303.218 + 22.669 + 2.129.461) / 5.665.258 = 0,617
+#   Es el valor nacional del segmento: INFOR no lo publica por región. La página 42 del
+#   mismo informe atribuye la baja de raleos y podas "principalmente" a este segmento.
+# Eucalipto: se cuenta como pulpable. IT 261, sección 3.2.2 (p. 41): "el objetivo
+#   pulpable sigue siendo el principal destino de estas plantaciones".
+FRACCION_ASERRABLE_PINO_PYMP = (41_160 + 1_303_218 + 22_669 + 2_129_461) / (
+    41_160 + 1_303_218 + 854_851 + 22_669 + 2_129_461 + 1_313_899
+)
 MANEJOS: dict[str, Manejo] = {
-    "Pinus radiata": Manejo(esquema=3, edad_min=20, edad_max=24, fraccion_aserrable=0.60),
+    "Pinus radiata": Manejo(esquema=3, edad_min=20, edad_max=24, fraccion_aserrable=FRACCION_ASERRABLE_PINO_PYMP),
     "Eucalyptus globulus": Manejo(esquema=9, edad_min=12, edad_max=18, fraccion_aserrable=0.0),
     "Eucalyptus nitens": Manejo(esquema=10, edad_min=13, edad_max=18, fraccion_aserrable=0.0),
 }
 
-# Clase de sitio supuesta para terceros: promedio de los sitios 2 y 3 (de 1 = mejor a 4 = peor).
+# Clase de sitio: SUPUESTO PROPIO. INFOR usa 4 clases de sitio por zona (IT 261, Cuadros 10,
+# 11 y 21), pero no publica qué clase tiene cada plantación ni su distribución por tipo de
+# propietario o comuna. Se usa el promedio de las dos clases centrales (2 y 3).
 SITIOS_TERCEROS = (2, 3)
 
-# INFOR castiga 10% el rendimiento de plantaciones anteriores a 1996 (menos tecnología).
+# Rendimiento 10% menor para plantaciones anteriores a 1996: IT 261, sección 4.7,
+# aplicado por INFOR "en todos los propietarios".
 ANO_CASTIGO = 1996
 FACTOR_CASTIGO = 0.90
 
-# Lo que ya debió cosecharse antes del inicio y sigue en pie se reparte en los
-# primeros años del horizonte (INFOR hace algo similar con los rodales antiguos).
+# Rodales que ya debieron cosecharse antes de 2027 y siguen en pie: INFOR los cosecha
+# "solo durante los 10 primeros períodos de planificación" (IT 261, sección 4.8).
+# Repartirlos en los primeros 5 años es un SUPUESTO PROPIO del radar.
 ANOS_REPARTO_ATRASADO = 5
 
-# Metros cúbicos de troza por m³ de madera aserrada. INFOR: el aserrío consumió
-# 13,9 M m³ de trozas de pino en 2025 y la producción de madera aserrada fue de
-# 6,9 M m³ en 2023 (Boletín 202), lo que da cerca de 2,0.
-COEF_TROZA_ASERRADA = 2.0
+# Metros cúbicos de troza por m³ de madera aserrada, con cifras de INFOR del mismo año
+# (2024) y la misma unidad de volumen que la oferta (m³ sólidos sin corteza):
+#   consumo de trozas del aserrío 13.638 miles de m³ssc / producción de madera aserrada
+#   7.037 miles de m³ = 1,94. INFOR, Estadísticas del sector forestal, Resumen de
+#   indicadores (https://wef.infor.cl/index.php/sector-forestal).
+COEF_TROZA_ASERRADA = 13_638 / 7_037
 
-# Zona de crecimiento por defecto cuando una plantación cae fuera de las comunas mapeadas.
+# Zonas de crecimiento: capa del Modelo Nacional de Simulación (MNS, Universidad de Concepción),
+# https://mnssimulacion.cl/sobre-el-mns/. Es la zonificación que usa el IT 261 (sección 3.1 y
+# Figura N° 11). El MNS tiene más zonas que las que el informe proyecta (Cuadro 21): según el
+# IT 261 (p. 36-37), las plantaciones de las zonas no usadas "son asimiladas a las zonas vecinas,
+# analizando caso a caso, de acuerdo a su localización específica y proximidad". El radar aplica
+# esa regla con la zona usada más cercana a cada rodal (en el Maule: la zona III del valle de
+# Parral y el sector sin zona de la cordillera y el valle de Curicó).
+ROMANOS_ZONA = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "IX": 9, "X": 10}
+
+# Zona usada solo si un rodal no pudiera ubicarse en la capa (no ocurre en el Maule).
 ZONA_POR_DEFECTO = 1
+
+
+def zonas_con_rendimiento() -> set[int]:
+    """Zonas de pino que tienen rendimiento en el Cuadro 21 del IT 261."""
+    t = tabla_ima()
+    return set(t.loc[t["especie"] == "Pinus radiata", "zona"].astype(int))
 
 
 @lru_cache(maxsize=1)
@@ -64,11 +103,6 @@ def tabla_ima() -> pd.DataFrame:
 
 
 @lru_cache(maxsize=1)
-def zonas_por_comuna() -> dict[int, int]:
-    df = pd.read_csv(REFERENCIA / "zonas_crecimiento_maule.csv")
-    return dict(zip(df["cod_comuna"].astype(int), df["zona"].astype(int)))
-
-
 def volumen_cosecha_ha(especie: str, zona: int, ano_plantacion: float) -> float:
     """m³/ha a la cosecha según INFOR: IMA promedio de los sitios supuestos × edad del esquema."""
     manejo = MANEJOS[especie]
@@ -95,6 +129,8 @@ def capacidad_m3(rango: str | None) -> float:
     """Punto medio del rango de producción anual de INFOR, en m³ de madera aserrada.
 
     Ejemplos: '1.001 - 3.000' -> 2000.5; '<= 1.000' -> 500; '> 300.000' -> 350000.
+    Los rangos abiertos ('<= 1.000' y '> 300.000') no tienen punto medio: la mitad del
+    límite y el límite + 1/6 son SUPUESTOS PROPIOS.
     """
     if not rango:
         return float("nan")

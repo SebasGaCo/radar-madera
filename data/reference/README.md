@@ -17,12 +17,6 @@ Incremento medio anual en volumen (m³/ha/año) por esquema de manejo, zona de c
   - 11: aparece sin etiqueta en el PDF.
 - **Volumen a la cosecha:** IMA × edad de referencia del esquema. No incluye raleos.
 
-## `zonas_crecimiento_maule.csv`
+## Zonas de crecimiento
 
-Asignación de cada comuna del Maule a una zona de crecimiento de pino del Modelo Nacional de Simulación, según la descripción de la Figura N° 11 del mismo informe:
-
-- **Zona 1:** secano costero de O'Higgins y secano interior del Maule.
-- **Zona 2:** secano costero del Maule.
-- **Zona 4:** precordillera del Maule, Biobío y La Araucanía.
-
-Es una **aproximación por comuna** de la versión 0. El informe publica las zonas solo como figura, no como capa. Las comunas de valle, con pocas plantaciones, se asignan a la zona 1.
+Ya no se usa una tabla por comuna. La zona de cada rodal sale de la capa digital del Modelo Nacional de Simulación (`uv run radar-descargar mns_zonas_pino`), según el lugar donde está.

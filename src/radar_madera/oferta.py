@@ -56,17 +56,42 @@ def cargar_pymp(ruta: Path) -> gpd.GeoDataFrame:
     return g
 
 
-def asignar_zona(plantaciones: gpd.GeoDataFrame, comunas: gpd.GeoDataFrame, campo_cod: str) -> gpd.GeoDataFrame:
-    """Agrega la comuna y la zona de crecimiento según el centroide de cada polígono."""
-    centros = plantaciones[["geometry"]].copy()
-    centros["geometry"] = plantaciones.geometry.representative_point()
-    unidos = gpd.sjoin(centros, comunas[[campo_cod, "geometry"]].to_crs(CRS_TRABAJO), how="left", predicate="within")
+def zonas_mns(ruta) -> gpd.GeoDataFrame:
+    """Lee la capa de zonas de crecimiento de pino del MNS con la zona como número."""
+    z = gpd.read_file(ruta).to_crs(CRS_TRABAJO)
+    campo = next(c for c in z.columns if c.lower() == "zonas")
+    z["zona"] = z[campo].map(lambda v: S.ROMANOS_ZONA.get(str(v).strip().upper()) if pd.notna(v) else None)
+    return z[["zona", "geometry"]]
+
+
+def asignar_zona(
+    plantaciones: gpd.GeoDataFrame, comunas: gpd.GeoDataFrame, campo_cod: str, zonas: gpd.GeoDataFrame
+) -> gpd.GeoDataFrame:
+    """Agrega la comuna y la zona de crecimiento del lugar donde está cada rodal.
+
+    La zona sale de la capa del MNS. Si el rodal cae en una zona sin rendimiento en el
+    Cuadro 21 o fuera de toda zona, toma la zona con rendimiento más cercana (IT 261, p. 36-37).
+    """
+    puntos = plantaciones[["geometry"]].copy()
+    puntos["geometry"] = plantaciones.geometry.representative_point()
+
+    unidos = gpd.sjoin(puntos, comunas[[campo_cod, "geometry"]].to_crs(CRS_TRABAJO), how="left", predicate="within")
     unidos = unidos[~unidos.index.duplicated(keep="first")]
     cod = unidos[campo_cod].reindex(plantaciones.index)
-    zonas = S.zonas_por_comuna()
+
+    usadas = zonas[zonas["zona"].isin(S.zonas_con_rendimiento())]
+    dentro = gpd.sjoin(puntos, usadas, how="left", predicate="within")
+    dentro = dentro[~dentro.index.duplicated(keep="first")]["zona"].reindex(plantaciones.index)
+    faltan = dentro.isna()
+    if faltan.any():
+        cerca = gpd.sjoin_nearest(puntos[faltan], usadas, how="left")
+        cerca = cerca[~cerca.index.duplicated(keep="first")]["zona"]
+        dentro.loc[cerca.index] = cerca
+
     out = plantaciones.copy()
     out["cod_comuna"] = cod.astype("Int64")
-    out["zona"] = [S.ZONA_POR_DEFECTO if pd.isna(c) else zonas.get(int(c), S.ZONA_POR_DEFECTO) for c in cod]
+    out["zona"] = dentro.fillna(S.ZONA_POR_DEFECTO).astype(int)
+    out["zona_asimilada"] = faltan.to_numpy()
     return out
 
 

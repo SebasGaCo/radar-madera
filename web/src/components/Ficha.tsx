@@ -332,8 +332,8 @@ export default function Ficha({ aserradero: inicial, vecinos }: Props) {
               Demanda cubierta con madera de terceros a {minutos} min
               <Ayuda titulo="Demanda cubierta">
                 Qué parte de la madera que necesita este aserradero al año podría comprar a pequeños y medianos
-                propietarios dentro de {minutos} minutos en camión, promedio 2027–2031. La demanda se estima como el
-                doble de su capacidad declarada a INFOR. Bajo 50 % es déficit, entre 50 y 100 % está ajustado y sobre
+                propietarios dentro de {minutos} minutos en camión, promedio 2027–2031. La demanda se estima como 1,94
+                veces su capacidad declarada a INFOR, la relación entre trozos y madera aserrada del aserrío en 2024. Bajo 50 % es déficit, entre 50 y 100 % está ajustado y sobre
                 100 % está holgado.{" "}
                 <a className="enlace" href="/metodologia/#demanda">
                   Cómo se calcula →

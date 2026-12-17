@@ -48,7 +48,8 @@ const indice = [
   ["demanda", "Aserraderos y demanda"],
   ["viaje", "Tiempos de viaje y competencia"],
   ["resultados", "Lo que muestra hoy"],
-  ["validacion", "Cómo se validó"],
+  ["supuestos", "Supuestos del modelo"],
+  ["validacion", "Contraste con INFOR"],
   ["limites", "Límites y próximos pasos"],
   ["fuentes", "Fuentes"],
 ];
@@ -122,6 +123,10 @@ const indice = [
             cuánto va a comprar cada aserradero. Sirve para comparar zonas y ver dónde la madera va a estar más
             disputada.
           </p>
+          <p>
+            Cada sección indica de dónde sale cada dato. Lo que no viene de una fuente oficial está reunido en{" "}
+            <a class="enlace" href="#supuestos">Supuestos del modelo</a>.
+          </p>
         </section>
 
         <section id="madera">
@@ -136,12 +141,17 @@ const indice = [
             <div><strong>{nf.format(p.poligonos)}</strong><span>rodales en el catastro</span></div>
           </div>
           <p>
-            Viene del catastro de INFOR de 2022. Cada rodal trae su especie y el período de cuatro años en que se
-            plantó, por ejemplo "2003–2006". El resto es casi todo eucalipto globulus.
+            Viene de la capa de plantaciones de pequeños y medianos propietarios del Maule que publica INFOR, en su
+            actualización de 2022. Cada rodal trae su especie y el período de cuatro años en que se plantó, por ejemplo
+            "2003–2006". El resto es casi todo eucalipto globulus.
           </p>
           <p>
-            Las plantaciones de las grandes empresas, que en el Maule suman unas 207 mil hectáreas de pino,{" "}
-            <strong>no se cuentan</strong>: abastecen sobre todo a sus propias plantas y rara vez se venden a una pyme.
+            Las plantaciones de empresas forestales <strong>no se cuentan</strong>. Según INFOR, en el Maule las
+            grandes empresas tienen 206.835 ha de pino y las empresas medianas 23.298 ha, de un total regional de
+            356.237 ha.
+          </p>
+          <p class="fuente">
+            Fuentes: capa PYMP Maule 2022 (INFOR, IDE Minagri); <a class="enlace" href="https://doi.org/10.52904/20.500.12220/32647">INFOR, Informe Técnico 261 (2022)</a>, Cuadro N° 3.
           </p>
         </section>
 
@@ -168,7 +178,11 @@ const indice = [
           </p>
           <p>
             Lo que según esa cuenta ya debió cosecharse antes de 2027, pero sigue en pie, se reparte en los primeros
-            cinco años del horizonte (2027 a 2031).
+            cinco años del horizonte (2027 a 2031). INFOR cosecha los rodales antiguos en sus 10 primeros períodos de
+            planificación; el plazo de cinco años es un <a class="enlace" href="#supuestos">supuesto del modelo</a>.
+          </p>
+          <p class="fuente">
+            Fuente: <a class="enlace" href="https://doi.org/10.52904/20.500.12220/32647">INFOR, Informe Técnico 261 (2022)</a>, Cuadro N° 27 y sección 4.8. INFOR no distingue las edades de cosecha por tipo de propietario.
           </p>
         </section>
 
@@ -179,11 +193,20 @@ const indice = [
           </p>
           <p>
             INFOR publica cuánto crece en promedio una plantación por hectárea cada año (el{" "}
-            <em>incremento medio anual</em>). Ese crecimiento por la edad de cosecha da el volumen. Se usa un sitio de
-            calidad intermedia, porque los terceros suelen tener suelos y manejo variados.
+            <em>incremento medio anual</em>), según la zona de crecimiento y cuatro clases de sitio. Ese crecimiento
+            por la edad de cosecha da el volumen.
           </p>
           <p>
-            Cada comuna se asigna a una zona de crecimiento de INFOR. Para un pino de 22 años quedan así:
+            <strong>La zona de crecimiento sale del lugar donde está cada rodal.</strong> Las zonas son las del{" "}
+            <a class="enlace" href="https://mnssimulacion.cl/sobre-el-mns/">Modelo Nacional de Simulación</a> de la Universidad de Concepción, las mismas que usa INFOR, que publica su mapa digital. En el Maule
+            hay tres: el secano costero es una franja angosta junto al mar, el secano interior ocupa el resto de la
+            cordillera de la Costa y la precordillera va del valle central hacia el oriente. Los rodales que caen en
+            una zona sin rendimiento publicado, o fuera de toda zona, toman la zona más cercana, como indica INFOR.
+          </p>
+          <p>
+            INFOR no publica qué clase de sitio tiene cada plantación, así que el radar usa el promedio de las dos
+            clases centrales (2 y 3), un <a class="enlace" href="#supuestos">supuesto del modelo</a>. Con eso, un pino
+            de 22 años da:
           </p>
           <table>
             <thead><tr><th>Zona de crecimiento</th><th class="der">m³ por hectárea</th></tr></thead>
@@ -194,12 +217,24 @@ const indice = [
             </tbody>
           </table>
           <p>
-            Las plantaciones anteriores a 1996 llevan un 10 % menos, el mismo ajuste que aplica INFOR.
+            Las plantaciones anteriores a 1996 llevan un 10 % menos, el mismo ajuste que INFOR aplica a todos los
+            propietarios.
           </p>
           <p>
-            <strong>Del pino, se considera aserrable el 60 %.</strong> INFOR estima 68 % a nivel nacional entre trozo
-            podado y aserrable; aquí se usa menos porque los terceros suelen podar y ralear menos. El eucalipto se cuenta
-            como madera para celulosa, no para aserrío.
+            <strong>Del pino, se considera aserrable el 61,7 %.</strong> Es la parte de trozo aserrable y podado en la
+            madera que INFOR proyecta para los pequeños y medianos propietarios del país: 3,50 de 5,67 millones de m³
+            al año. INFOR no publica esa cifra por región, así que se aplica el valor nacional al Maule. El mismo
+            informe señala que los raleos y podas han disminuido "principalmente en el segmento de pequeños y medianos
+            propietarios".
+          </p>
+          <p>
+            El eucalipto se cuenta como madera para celulosa: según INFOR, "el objetivo pulpable sigue siendo el
+            principal destino de estas plantaciones".
+          </p>
+          <p class="fuente">
+            Fuente: <a class="enlace" href="https://doi.org/10.52904/20.500.12220/32647">INFOR, Informe Técnico 261 (2022)</a>: Cuadro N° 21 (crecimiento), sección 3.1 y Figura N° 11 (zonas), sección 4.7 (ajuste antes de 1996),
+            Apéndice 5 (productos por tipo de propietario), página 42 y sección 3.2.2. Capa de zonas de crecimiento de
+            pino del <a class="enlace" href="https://mnssimulacion.cl/sobre-el-mns/">Modelo Nacional de Simulación</a>.
           </p>
         </section>
 
@@ -218,11 +253,16 @@ const indice = [
             cada 30 metros, el año en que desapareció la cubierta de árboles. Un rodal se descuenta si esa pérdida ocurrió
             después de 2022, o en cualquier año en que el rodal ya tenía 8 años o más: señal de que se cosechó o se quemó
             y el catastro no lo alcanzó a reflejar. Los tres primeros años tras plantar no cuentan, porque ahí la pérdida
-            es la preparación del terreno.
+            es la preparación del terreno. Esos umbrales de 8 y 3 años son{" "}
+            <a class="enlace" href="#supuestos">supuestos del modelo</a>.
           </p>
           <p>
             <strong>Grandes incendios.</strong> Las áreas de los incendios de magnitud registrados por CONAF entre las
             temporadas 2022-23 y 2024-25.
+          </p>
+          <p class="fuente">
+            Fuentes: Hansen et al., Global Forest Change v1.12, pérdidas 2001–2024 (Universidad de Maryland); CONAF,
+            incendios de magnitud 2022-23 a 2024-25.
           </p>
         </section>
 
@@ -234,21 +274,29 @@ const indice = [
           </p>
           <p>
             <strong>Capacidad.</strong> INFOR publica la producción de cada aserradero como un rango, por ejemplo
-            "50 a 100 mil m³ al año". Se usa el punto medio.
+            "50 a 100 mil m³ al año". Se usa el punto medio. Los rangos abiertos ("hasta 1.000" y "más de 300.000")
+            no tienen punto medio: se cuentan como 500 y 350.000, un{" "}
+            <a class="enlace" href="#supuestos">supuesto del modelo</a>.
           </p>
           <p>
-            <strong>Demanda de trozos: el doble de la capacidad.</strong> La capacidad se mide en madera ya aserrada,
-            pero el aserradero compra trozos. Al aserrar se pierde cerca de la mitad del volumen en corteza, costaneras,
-            aserrín y astillas. Según INFOR, el aserrío consumió unos 13,9 millones de m³ de trozos de pino y produjo
-            unos 6,9 millones de m³ de madera aserrada, una relación de casi 2 a 1.
+            <strong>Demanda de trozos: 1,94 veces la capacidad.</strong> La capacidad se mide en madera ya aserrada,
+            pero el aserradero compra trozos, y al aserrar una parte del volumen sale como costaneras, aserrín y
+            astillas. En 2024 el aserrío chileno consumió 13,6 millones de m³ de trozos y produjo 7,0 millones de m³ de
+            madera aserrada, según INFOR: una relación de 1,94 a 1. Ambas cifras son del mismo año y se miden sin
+            corteza, igual que la oferta.
           </p>
           <div class="ejemplo">
             <span>Ejemplo</span>
             <p>
               Un aserradero de 50 a 100 mil m³ al año → capacidad de 75 mil m³ de madera aserrada → necesita unos{" "}
-              <strong>150 mil m³ de trozos</strong> al año.
+              <strong>145 mil m³ de trozos</strong> al año.
             </p>
           </div>
+          <p class="fuente">
+            Fuentes: INFOR, mapa de la industria forestal primaria 2025 (IDE Minagri); INFOR,{" "}
+            <a class="enlace" href="https://wef.infor.cl/index.php/sector-forestal">Estadísticas del sector forestal,
+            resumen de indicadores</a>, cifras 2024.
+          </p>
         </section>
 
         <section id="viaje">
@@ -308,13 +356,18 @@ const indice = [
             <span><i style="background:var(--ajustado)"></i><strong>Ajustado</strong> entre 50 y 100 %</span>
             <span><i style="background:var(--holgado)"></i><strong>Holgado</strong> sobre 100 %</span>
           </div>
+          <p class="fuente">
+            Fuente: red de caminos de OpenStreetMap. Las velocidades y el reparto entre aserraderos son{" "}
+            <a class="enlace" href="#supuestos">supuestos del modelo</a>.
+          </p>
         </section>
 
         <section id="resultados">
           <h2><span class="num">7</span>Lo que muestra hoy</h2>
           <p class="lead">
-            La oferta de terceros es alta hasta 2031 y luego cae: las plantaciones de 2003 a 2010 fueron el último gran
-            impulso antes del bajón de plantación de 2011 a 2014.
+            La oferta de terceros es alta hasta 2031 y luego cae. En la capa de INFOR hay 56.042 ha de pino plantadas
+            entre 2003 y 2010 y 22.716 ha entre 2011 y 2014, y cada grupo llega a la edad de cosecha en uno de esos
+            períodos.
           </p>
           <figure class="grafico">
             <div class="barras-oferta" role="img" aria-label="Oferta de terceros por año, total y aserrable">
@@ -358,50 +411,85 @@ const indice = [
           </p>
         </section>
 
+        <section id="supuestos">
+          <h2><span class="num">8</span>Supuestos del modelo</h2>
+          <p class="lead">
+            Estos valores no vienen de una fuente oficial. Se eligieron para poder calcular y se pueden cambiar.
+          </p>
+          <ol class="limites">
+            <li><strong>Un solo esquema de manejo</strong> para todo el pino de terceros: el aserrable de 22 años.</li>
+            <li><strong>Clase de sitio:</strong> el promedio de las clases 2 y 3 de INFOR.</li>
+            <li>
+              <strong>Fracción aserrable:</strong> el 61,7 % es la cifra nacional de pequeños y medianos propietarios;
+              se supone que en el Maule es igual.
+            </li>
+            <li><strong>Madera atrasada</strong> repartida en 5 años.</li>
+            <li>
+              <strong>Lectura de la pérdida de bosque por satélite:</strong> los umbrales de 8 años de edad y de 3 años
+              tras plantar.
+            </li>
+            <li><strong>Capacidad de los rangos abiertos:</strong> 500 m³ para "hasta 1.000" y 350.000 m³ para "más de 300.000".</li>
+            <li><strong>Velocidades de camión</strong> y el tramo en línea recta a 10 km/h.</li>
+            <li>
+              <strong>Competencia:</strong> todos los aserraderos compran dentro del mismo tiempo y la madera se reparte
+              según lo que necesita cada uno.
+            </li>
+          </ol>
+        </section>
+
         <section id="validacion">
-          <h2><span class="num">8</span>Cómo se validó</h2>
-          <p class="lead">Las cifras del radar se compararon con las que publica INFOR para la región.</p>
+          <h2><span class="num">9</span>Contraste con INFOR</h2>
+          <p class="lead">
+            INFOR no publica una proyección de oferta solo para pequeños y medianos propietarios del Maule, así que
+            no hay una cifra oficial directa con qué comparar la oferta del radar. Sí se pueden contrastar la superficie
+            y las edades.
+          </p>
           <div class="validacion">
             <div>
               <h3>Superficie de pino de terceros</h3>
-              <p><strong>Radar:</strong> {nf.format(p.ha_pino)} ha.</p>
+              <p><strong>Radar:</strong> {nf.format(p.ha_pino)} ha, según la capa de INFOR de 2022.</p>
               <p>
-                <strong>INFOR:</strong> 126.104 ha a diciembre de 2020. La diferencia se explica porque INFOR usa otra
-                definición de pequeño y mediano propietario.
+                <strong>INFOR, Informe Técnico 261:</strong> 126.104 ha a diciembre de 2020 (49.520 ha de medianos y
+                76.584 ha de pequeños propietarios, Cuadro N° 3).
+              </p>
+              <p>
+                La capa de 2022 incluye 28.666 ha de pino plantadas entre 2019 y 2022: parte es posterior a diciembre de
+                2020, y el informe indica que los pinos de terceros menores de 5 años no se detectan con imágenes satelitales
+                y se suplen con registros de CONAF (p. 23). Las fuentes
+                revisadas no explican el resto de la diferencia, unas 19 mil ha.
               </p>
             </div>
             <div>
-              <h3>Edades del pino</h3>
-              <p><strong>Radar:</strong> la mayor superficie tiene entre 2 y 5 años (plantada entre 2015 y 2018).</p>
-              <p><strong>INFOR:</strong> el máximo regional está entre 2 y 4 años. Coinciden.</p>
-            </div>
-            <div>
-              <h3>Oferta de terceros a largo plazo</h3>
-              <p><strong>Radar:</strong> {rango(total)} M m³ al año desde 2032.</p>
+              <h3>Años con más plantación</h3>
+              <p><strong>Radar:</strong> el tramo 2015–2018 es el de más pino en la capa de 2022.</p>
               <p>
-                <strong>Referencia:</strong> Maule y Ñuble producen cerca de 6,6 M m³ de pino al año, y los terceros
-                tienen cerca de la mitad de la superficie del Maule. El orden de magnitud calza.
+                <strong>INFOR, Informe Técnico 261:</strong> en el Maule, la mayor superficie de pino a diciembre de 2020
+                tiene 2, 3 y 4 años, es decir, se plantó entre 2016 y 2018 (anexo, p. 105).
+              </p>
+              <p>
+                Las dos fuentes ubican el mayor pulso reciente en los mismos años, pero la cifra de INFOR incluye
+                también a las empresas.
               </p>
             </div>
           </div>
         </section>
 
         <section id="limites">
-          <h2><span class="num">9</span>Límites y próximos pasos</h2>
+          <h2><span class="num">10</span>Límites y próximos pasos</h2>
           <p class="lead">Es una primera versión. Estos son sus puntos débiles conocidos:</p>
           <ol class="limites">
             <li>
-              <strong>La edad se conoce en tramos de cuatro años.</strong> La próxima versión la afinará con series de
-              imágenes satelitales (Landsat, MapBiomas Chile y otros mapas de edad de plantaciones).
+              <strong>La edad se conoce en tramos de cuatro años.</strong> Podría afinarse con series de imágenes
+              satelitales (Landsat, MapBiomas Chile y otros mapas de edad de plantaciones).
             </li>
             <li>
-              <strong>La zona de crecimiento se asigna por comuna</strong>, porque el mapa de zonas de INFOR solo está
-              publicado como imagen.
+              <strong>La clase de sitio es la misma para todos los rodales.</strong> Entre el mejor y el peor sitio de
+              una zona el volumen cambia más del doble.
             </li>
             <li><strong>No se modelan raleos</strong> ni la diferencia entre trozo podado y aserrable en cada rodal.</li>
             <li>
-              <strong>No se incluyen las plantaciones de empresas.</strong> Más adelante pueden sumarse como madera que
-              no está a la venta, pero que sí abastece a plantas que compiten.
+              <strong>No se incluyen las plantaciones de empresas.</strong> INFOR publica su superficie por región, pero
+              no su ubicación ni cuánta madera compran sus plantas a terceros.
             </li>
             <li><strong>La capacidad de cada aserradero es un rango</strong>, no lo que realmente consume.</li>
             <li>
@@ -418,11 +506,34 @@ const indice = [
         <section id="fuentes">
           <h2>Fuentes</h2>
           <ul class="fuentes">
-            <li><strong>INFOR, 2022.</strong> Catastro de plantaciones de pequeños y medianos propietarios, Región del Maule.</li>
-            <li><strong>INFOR, Informe Técnico 261.</strong> Disponibilidad de madera de plantaciones: edades de cosecha y crecimiento por zona.</li>
-            <li><strong>INFOR, 2025.</strong> Mapa de la industria forestal primaria (aserraderos y su rango de producción).</li>
-            <li><strong>INFOR, Boletín Estadístico 202.</strong> Consumo de trozos y producción de madera aserrada.</li>
-            <li><strong>Hansen et al., Global Forest Change v1.12.</strong> Universidad de Maryland. Pérdida anual de cubierta arbórea.</li>
+            <li>
+              <strong>INFOR, 2022.</strong> Plantaciones de pequeños y medianos propietarios, Región del Maule,
+              actualización 2022 (capa <code>pymp_07_2022</code>, IDE del Ministerio de Agricultura).
+            </li>
+            <li>
+              <strong>INFOR, 2022.</strong>{" "}
+              <a class="enlace" href="https://doi.org/10.52904/20.500.12220/32647">Disponibilidad de madera en plantaciones
+              de pino radiata y eucaliptos 2021–2051</a>. Informe Técnico N° 261. Superficie por propietario, edades de
+              cosecha, crecimiento por zona y sitio, productos por tipo de propietario.
+            </li>
+            <li>
+              <strong>Modelo Nacional de Simulación, Universidad de Concepción.</strong>{" "}
+              <a class="enlace" href="https://mnssimulacion.cl/sobre-el-mns/">Zonas de crecimiento de pino radiata</a>,
+              capa digital (versión de octubre de 2025).
+            </li>
+            <li>
+              <strong>INFOR, 2025.</strong> Mapa de la industria forestal primaria (aserraderos y su rango de
+              producción, IDE del Ministerio de Agricultura).
+            </li>
+            <li>
+              <strong>INFOR.</strong>{" "}
+              <a class="enlace" href="https://wef.infor.cl/index.php/sector-forestal">Estadísticas del sector forestal,
+              resumen de indicadores</a>. Consumo de trozas del aserrío y producción de madera aserrada, 2024.
+            </li>
+            <li>
+              <strong>Hansen et al., Global Forest Change v1.12.</strong> Universidad de Maryland. Pérdida anual de
+              cubierta arbórea 2001–2024.
+            </li>
             <li><strong>CONAF.</strong> Incendios de magnitud, temporadas 2022-23 a 2024-25.</li>
             <li><strong>OpenStreetMap.</strong> Red de caminos. Mapa base de OpenFreeMap.</li>
           </ul>
@@ -859,6 +970,15 @@ const indice = [
     display: inline-flex;
     align-items: center;
     gap: 6px;
+  }
+
+  .fuente {
+    margin: 14px 0 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--linea);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--tinta-3);
   }
 
   .validacion {

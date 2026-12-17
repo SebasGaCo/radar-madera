@@ -96,6 +96,18 @@ for _t in range(2010, 2025):
         )
     )
 
+# --- Zonas de crecimiento (Modelo Nacional de Simulación) ------------------
+_agregar(
+    Fuente(
+        id="mns_zonas_pino",
+        url="https://mnssimulacion.cl/maps/zonas/zonaspino_shape.zip",
+        descripcion="Zonas de crecimiento de pino radiata (las de la Figura N° 11 del Informe Técnico 261 de INFOR)",
+        proveedor="Modelo Nacional de Simulación, Universidad de Concepción",
+        base=True,
+        tamano_mb=0.2,
+    )
+)
+
 # --- Límites, uso de suelo y otras capas ------------------------------------
 _agregar(
     Fuente(
