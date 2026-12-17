@@ -80,6 +80,10 @@ def cargar_aserraderos() -> gpd.GeoDataFrame:
     g = g[g["region"].isin(REGIONES_COMPETENCIA)].to_crs(CRS_TRABAJO)
     caja = gpd.GeoSeries([box(*BBOX_MAULE)], crs=CRS_WEB).to_crs(CRS_TRABAJO).iloc[0]
     g = g[g.within(caja)].copy()
+    rangos_2026 = S.rangos_directorio_2026()
+    ids = pd.to_numeric(g["id"], errors="coerce").astype("Int64")
+    g["rango_fuente"] = ["directorio_2026" if i in rangos_2026 else "capa_2025" for i in ids]
+    g["rango_pro"] = [rangos_2026.get(i, r) for i, r in zip(ids, g["rango_pro"])]
     g["capacidad_m3"] = g["rango_pro"].map(S.capacidad_m3)
     g["capacidad_m3"] = g["capacidad_m3"].fillna(g["capacidad_m3"].median())
     g["demanda_troza_m3"] = g["capacidad_m3"] * S.COEF_TROZA_ASERRADA

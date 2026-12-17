@@ -274,7 +274,11 @@ const indice = [
           </p>
           <p>
             <strong>Capacidad.</strong> INFOR publica la producción de cada aserradero como un rango, por ejemplo
-            "50 a 100 mil m³ al año". Se usa el punto medio. Los rangos abiertos ("hasta 1.000" y "más de 300.000")
+            "50 a 100 mil m³ al año". Se usa el punto medio. El rango sale del Directorio de la Industria Forestal
+            Chilena 2026, que se basa en un catastro hecho entre enero y abril de 2026; 123 de los
+            {aserraderos.length} aserraderos aparecen en él. Los que no aparecen conservan el rango del mapa industrial
+            2025. La ubicación de cada aserradero sale del mapa industrial 2025, porque el directorio trae su dirección
+            pero no sus coordenadas. Los rangos abiertos ("hasta 1.000" y "más de 300.000")
             no tienen punto medio: se cuentan como 500 y 350.000, un{" "}
             <a class="enlace" href="#supuestos">supuesto del modelo</a>.
           </p>
@@ -293,7 +297,8 @@ const indice = [
             </p>
           </div>
           <p class="fuente">
-            Fuentes: INFOR, mapa de la industria forestal primaria 2025 (IDE Minagri); INFOR,{" "}
+            Fuentes: INFOR, Directorio de la Industria Forestal Chilena 2026; INFOR, mapa de la industria forestal
+            primaria 2025 (IDE Minagri); INFOR,{" "}
             <a class="enlace" href="https://wef.infor.cl/index.php/sector-forestal">Estadísticas del sector forestal,
             resumen de indicadores</a>, cifras 2024.
           </p>
@@ -522,8 +527,12 @@ const indice = [
               capa digital (versión de octubre de 2025).
             </li>
             <li>
-              <strong>INFOR, 2025.</strong> Mapa de la industria forestal primaria (aserraderos y su rango de
-              producción, IDE del Ministerio de Agricultura).
+              <strong>INFOR, 2025.</strong> Mapa de la industria forestal primaria (ubicación de los aserraderos, IDE
+              del Ministerio de Agricultura).
+            </li>
+            <li>
+              <strong>Bañados, J. C. y Pardo, E. (2026).</strong> Directorio de la Industria Forestal Chilena 2026.
+              INFOR. Rango de producción anual de cada aserradero.
             </li>
             <li>
               <strong>INFOR.</strong>{" "}

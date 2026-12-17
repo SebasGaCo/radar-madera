@@ -125,6 +125,18 @@ def volumen_cosecha_ha(especie: str, zona: int, ano_plantacion: float) -> float:
 _NUM = re.compile(r"[\d.]+")
 
 
+# Rango de producción de cada aserradero: INFOR, Directorio de la Industria Forestal Chilena
+# 2026 (catastro del primer cuatrimestre de 2026), cruzado con la capa industria_forestal_2025
+# en data/reference/infor_directorio_2026_aserraderos.csv. Los aserraderos que no aparecen en
+# el directorio conservan el rango de la capa 2025.
+def rangos_directorio_2026() -> dict[int, str]:
+    """id de la capa 2025 -> rango del Directorio 2026, con la notación de la capa."""
+    df = pd.read_csv(REFERENCIA / "infor_directorio_2026_aserraderos.csv", dtype=str).fillna("")
+    df = df[df["rango_2026"] != ""]
+    notacion = {"Menor a 1.000": "<= 1.000", "Mayor a 300.000": "> 300.000"}
+    return {int(i): notacion.get(r, r) for i, r in zip(df["id_capa_2025"], df["rango_2026"])}
+
+
 def capacidad_m3(rango: str | None) -> float:
     """Punto medio del rango de producción anual de INFOR, en m³ de madera aserrada.
 

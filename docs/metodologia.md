@@ -67,7 +67,11 @@ La capa PYMP es de 2022 y no siempre refleja un rodal cosechado o quemado. Se de
 ## 5. Aserraderos y demanda
 
 - Mapa industrial de INFOR 2025 (`industria_forestal_2025`, IDE Minagri): aserraderos de O'Higgins, Maule y Ñuble dentro de una caja que cubre el Maule con margen. Son 141 aserraderos, de los cuales 106 están en el Maule.
-- **Capacidad:** punto medio del rango de producción publicado por INFOR (`rango_pro`), en m³ de madera aserrada al año. Los rangos abiertos no tienen punto medio: "<= 1.000" se cuenta como 500 y "> 300.000" como 350.000 (supuestos propios).
+- **Capacidad:** punto medio del rango de producción anual de cada aserradero, en m³ de madera aserrada al año.
+  - El rango sale de Bañados, J. C. y Pardo, E. (2026), *Directorio de la Industria Forestal Chilena 2026*, INFOR, basado en el catastro del primer cuatrimestre de 2026. Se cruzó con la capa 2025 por nombre y ciudad, y en los casos dudosos por dirección y teléfono (`data/reference/infor_directorio_2026_aserraderos.csv`).
+  - 123 de los 141 aserraderos aparecen en el directorio. Los 18 restantes conservan el rango de la capa 2025.
+  - La ubicación sale de la capa 2025, porque el directorio trae direcciones pero no coordenadas. Los aserraderos nuevos del directorio que no están en la capa 2025 no se incluyen.
+  - Los rangos abiertos no tienen punto medio: "<= 1.000" se cuenta como 500 y "> 300.000" como 350.000 (supuestos propios).
 - **Demanda de trozos = capacidad × 1,94.** Es la relación entre el consumo de trozas del aserrío (13.638 miles de m³ssc) y la producción de madera aserrada (7.037 miles de m³) en 2024, según INFOR, *Estadísticas del sector forestal, Resumen de indicadores* (<https://wef.infor.cl/index.php/sector-forestal>). Ambas cifras son del mismo año y en m³ sin corteza, la misma unidad que la oferta del IT 261.
 
 ## 6. Tiempos de viaje y competencia
@@ -105,7 +109,7 @@ Sobre las edades: las dos fuentes ubican el mayor pulso de plantación reciente 
 
 No se publica una proyección oficial de oferta solo para pequeños y medianos propietarios del Maule, así que la oferta del radar no tiene una cifra oficial directa con qué compararse.
 
-### Resultados (corrida del 17-12-2026)
+### Resultados (corrida del 18-12-2026)
 
 Los números se actualizan con cada corrida en `web/public/datos/resumen.json`.
 
@@ -117,8 +121,8 @@ Los números se actualizan con cada corrida en `web/public/datos/resumen.json`.
 
 **Cobertura de la demanda a 90 minutos** (aserraderos del Maule):
 
-- La mediana es cercana al **100 %**.
-- Los más ajustados están en **Constitución**, con alrededor de 26 %. Allí hay 28 aserraderos, incluida la planta Viñales de Maderas Arauco, y la madera de terceros cercana se reparte entre todos.
+- La mediana es cercana al **100 %**: 40 aserraderos en déficit, 15 ajustados y 51 holgados.
+- Los más ajustados están en **Constitución**, con alrededor de 24 %. Allí hay 28 aserraderos, incluida la planta Viñales de Maderas Arauco, y la madera de terceros cercana se reparte entre todos.
 - Los más holgados están en el secano costero norte: Curepto, Licantén y Hualañé.
 
 **Red vial:** 1,6 millones de nodos de OpenStreetMap. Solo 7 de 6.579 celdas con plantaciones quedan a más de 2 horas de todo aserradero.
@@ -130,5 +134,5 @@ Los números se actualizan con cada corrida en `web/public/datos/resumen.json`.
 2. **La clase de sitio es la misma para todos los rodales.** Entre el mejor y el peor sitio de una zona el volumen cambia más del doble (Cuadro N° 21). Lo ideal es pedir a INFOR la distribución por clase de sitio.
 3. **No hay raleos ni distinción podado / aserrable** por rodal.
 4. **Las plantaciones de empresas no se incluyen.** INFOR publica su superficie por región (IT 261, Cuadro N° 3), pero no su ubicación ni cuánta madera compran sus aserraderos a terceros.
-5. **La capacidad de los aserraderos es un rango**, no su consumo real.
+5. **La capacidad de los aserraderos es un rango**, no su consumo real. Los aserraderos nuevos del Directorio 2026 que no están en la capa 2025 no tienen coordenadas y no se incluyen.
 6. **Las velocidades de camión son supuestos.** Conviene calibrarlas con tiempos reales de transportistas del Maule.
