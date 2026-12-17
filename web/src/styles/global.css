@@ -451,6 +451,7 @@ button {
 }
 
 .barra {
+  position: relative;
   flex: 1;
   border-radius: 3px 3px 0 0;
   transition: background 0.2s ease, height 0.3s ease;
@@ -470,6 +471,58 @@ button {
   right: 0;
   border-top: 1.5px dashed var(--tinta);
   pointer-events: none;
+}
+
+/* Cifra de cada barra: solo se ve al imprimir. */
+.barra-valor {
+  display: none;
+}
+
+/* Burbuja que se abre al tocar una barra */
+.burbuja-barra {
+  position: absolute;
+  z-index: 3;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid rgb(0 0 0 / 8%);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 12%);
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: burbuja-entra 0.15s ease;
+}
+
+.burbuja-barra strong {
+  font-size: 14px;
+  color: var(--tinta);
+}
+
+.burbuja-barra.izquierda {
+  transform: translateX(-18%);
+  align-items: flex-start;
+}
+
+.burbuja-barra.derecha {
+  transform: translateX(-82%);
+  align-items: flex-end;
+}
+
+@keyframes burbuja-entra {
+  from {
+    opacity: 0;
+    margin-bottom: -4px;
+  }
+}
+
+.barra[aria-pressed="true"] {
+  filter: none;
 }
 
 .barras-ref span {
@@ -987,8 +1040,23 @@ button {
   }
 
   .asa,
-  .ayuda {
+  .ayuda,
+  .solo-pantalla,
+  .burbuja-barra {
     display: none !important;
+  }
+
+  .barra-valor {
+    display: block;
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 2px;
+    font-size: 8.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--tinta-2);
   }
 
   .mapa,

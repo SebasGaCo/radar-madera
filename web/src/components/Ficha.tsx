@@ -363,9 +363,9 @@ export default function Ficha({ aserradero: inicial, vecinos }: Props) {
               <h2 className="titulo-m con-ayuda">
                 Tu parte de la oferta, año a año
                 <Ayuda titulo="Tu parte de la oferta">
-                  Cada barra es la madera que te correspondería ese año, en m³, ya repartida con tus competidores. Los
-                  años oscuros (2027–2031) son el período que usa la cifra de arriba. La línea punteada es tu demanda:
-                  si las barras no llegan a ella, ese año te faltaría madera.
+                  Cada barra es la madera que te correspondería ese año, en m³, ya repartida con tus competidores. Toca
+                  una barra para ver su cifra. Los años oscuros (2027–2031) son el período que usa la cifra de arriba.
+                  La línea punteada es tu demanda: si las barras no llegan a ella, ese año te faltaría madera.
                 </Ayuda>
               </h2>
               <span className="tenue pequeno">m³</span>
@@ -377,13 +377,32 @@ export default function Ficha({ aserradero: inicial, vecinos }: Props) {
               alto={110}
               colorFuerte="var(--grafico-fuerte)"
               colorSuave="var(--grafico-suave)"
+              etiqueta={volumen}
+              detalle={(v) => `${pct(v / a.demanda)} de tu demanda`}
             />
           </section>
 
           <section className="datos">
             <Fila izquierda={`Madera madura a ${minutos} min`} derecha={`${volumen(madura)} m³/año`} />
             <Fila izquierda="Aserraderos que compiten por ella" derecha={competidores(a, minutos)} />
-            <Fila izquierda="Tu parte estimada" derecha={`${volumen(parte)} m³/año · ${pct(parte / madura)}`} />
+            <Fila
+              izquierda={
+                <span className="con-ayuda">
+                  Tu parte estimada
+                  <Ayuda titulo="Tu parte estimada" arriba>
+                    La madera que te correspondería al año si toda la madera a tu alcance se reparte entre los
+                    aserraderos que llegan a ella, según cuánto necesita cada uno. El porcentaje es tu parte de esa
+                    madera, no tu demanda cubierta. Un aserradero chico entre muchos grandes recibe una parte pequeña,
+                    aunque le alcance para lo que necesita.
+                  </Ayuda>
+                </span>
+              }
+              derecha={
+                madura > 0
+                  ? `${volumen(parte)} m³/año · ${parte > 0 && parte / madura < 0.005 ? "menos de 1 %" : pct(parte / madura)}`
+                  : "Sin madera a tu alcance"
+              }
+            />
           </section>
 
           <section>
@@ -422,7 +441,7 @@ export default function Ficha({ aserradero: inicial, vecinos }: Props) {
           <p className="nota tenue pequeno">
             Estimación del modelo con el inventario de pequeños y medianos propietarios (INFOR 2022) y caminos de
             OpenStreetMap. Supone que la madera se reparte entre los aserraderos que la alcanzan según su demanda.{" "}
-            <a className="enlace" href="/metodologia/">
+            <a className="enlace solo-pantalla" href="/metodologia/">
               Ver la metodología →
             </a>
           </p>

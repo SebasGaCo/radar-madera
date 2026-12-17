@@ -50,6 +50,8 @@ export function BarrasAnuales({
   colorSuave = "var(--oferta-1)",
   resaltado,
   alElegir,
+  etiqueta,
+  detalle,
 }: {
   valores: number[];
   alto?: number;
@@ -60,29 +62,69 @@ export function BarrasAnuales({
   colorSuave?: string;
   resaltado?: number | null;
   alElegir?: (indice: number) => void;
+  /** Cifra corta de cada barra: se muestra en la burbuja y sobre la barra al imprimir. */
+  etiqueta?: (valor: number) => string;
+  /** Línea extra de la burbuja que se abre al tocar una barra. */
+  detalle?: (valor: number, indice: number) => ReactNode;
 }) {
   const tope = (maximo ?? Math.max(...valores, referencia ?? 0) * 1.05) || 1;
   const yRef = referencia != null ? alto - (referencia / tope) * alto : null;
+  const conBurbuja = !alElegir && !!etiqueta;
+  const [abierta, setAbierta] = useState<number | null>(null);
+  const caja = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (abierta == null) return;
+    const fuera = (e: PointerEvent) => {
+      if (!caja.current?.contains(e.target as Node)) setAbierta(null);
+    };
+    const tecla = (e: KeyboardEvent) => e.key === "Escape" && setAbierta(null);
+    document.addEventListener("pointerdown", fuera);
+    document.addEventListener("keydown", tecla);
+    return () => {
+      document.removeEventListener("pointerdown", fuera);
+      document.removeEventListener("keydown", tecla);
+    };
+  }, [abierta]);
+
+  const n = valores.length;
+  const lado = (i: number) => (i < 2 ? "izquierda" : i > n - 3 ? "derecha" : "");
+
   return (
-    <div className="barras">
+    <div className="barras" ref={caja}>
       <div className="barras-area" style={{ height: alto }}>
         {valores.map((v, i) => {
-          const activo = resaltado == null ? i < 5 : resaltado === i;
+          const activo = abierta != null ? abierta === i : resaltado == null ? i < 5 : resaltado === i;
+          const altura = Math.max(2, (v / tope) * 100);
           return (
             <button
               key={ANOS[i]}
               type="button"
               className="barra"
-              title={`${ANOS[i]}`}
-              disabled={!alElegir}
-              onClick={() => alElegir?.(i)}
-              style={{
-                height: `${Math.max(2, (v / tope) * 100)}%`,
-                background: activo ? colorFuerte : colorSuave,
-              }}
-            />
+              title={etiqueta ? `${ANOS[i]}: ${etiqueta(v)} m³` : `${ANOS[i]}`}
+              aria-pressed={conBurbuja ? abierta === i : undefined}
+              disabled={!alElegir && !conBurbuja}
+              onClick={() => (alElegir ? alElegir(i) : setAbierta((x) => (x === i ? null : i)))}
+              style={{ height: `${altura}%`, background: activo ? colorFuerte : colorSuave }}
+            >
+              {etiqueta && <span className="barra-valor">{etiqueta(v)}</span>}
+            </button>
           );
         })}
+        {conBurbuja && abierta != null && (
+          <div
+            className={`burbuja-barra ${lado(abierta)}`}
+            role="status"
+            style={{
+              left: `${((abierta + 0.5) / n) * 100}%`,
+              bottom: `calc(${Math.max(2, (valores[abierta] / tope) * 100)}% + 8px)`,
+            }}
+          >
+            <span className="tenue">{ANOS[abierta]}</span>
+            <strong>{etiqueta!(valores[abierta])} m³</strong>
+            {detalle && <span>{detalle(valores[abierta], abierta)}</span>}
+          </div>
+        )}
         {yRef != null && (
           <div className={`barras-ref ${yRef > alto * 0.55 ? "etiqueta-arriba" : ""}`} style={{ top: yRef }}>
             {etiquetaReferencia && <span>{etiquetaReferencia}</span>}
